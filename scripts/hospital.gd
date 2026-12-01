@@ -210,8 +210,8 @@ func construir() -> void:
 	add_child(cin)
 	rival = RivalVance.new(self)
 	add_child(rival)
+	origen = Vector2.ZERO          # antes de crear a Vance: sus posiciones ya son absolutas
 	rival.construir()
-	origen = Vector2.ZERO
 	eventos.construir()
 	exterior = Exterior.new()
 	exterior.position = SALAS["entrada"]["origen"] + Vector2(0, EXT_Y)   # subido para que la calle no quede bajo el HUD

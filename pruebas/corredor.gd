@@ -904,6 +904,8 @@ func _ready() -> void:
 	await esperar(2.0)
 	var h4 = get_tree().current_scene
 	ok(h4.npcs.has(RivalVance.NOMBRE) and h4.npcs[RivalVance.NOMBRE].musica == "villano", "Vance trabaja en urgencias y tiene su propio tema")
+	var pos_vance: Vector2 = h4.npcs[RivalVance.NOMBRE].position - h4.SALAS["urgencias"]["origen"]
+	ok(h4.SALAS["urgencias"]["interior"].has_point(pos_vance), "Vance aparece dentro de urgencias (no fuera de la pantalla)")
 	await h4.ir_a_sala("urgencias", Vector2(240, 200))
 	var musica_vance := [""]
 	var vigila_musica := func():
