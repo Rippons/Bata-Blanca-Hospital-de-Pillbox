@@ -68,7 +68,7 @@ func _ready() -> void:
 	franja.size = Vector2(480, 12)
 	franja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(franja)
-	var ayuda := _texto("WASD / flechas: moverse · E: interactuar · C: celular · 1-9: elegir · Tab: acelerar", 7, Color(1, 1, 1, 0.8), Color(0, 0, 0, 0), 0)
+	var ayuda := _texto("WASD / flechas: moverse · Shift: correr · E: interactuar · C: celular · 1-9: elegir", 7, Color(1, 1, 1, 0.8), Color(0, 0, 0, 0), 0)
 	ayuda.position = Vector2(0, 258)
 	ayuda.custom_minimum_size = Vector2(480, 12)
 	add_child(ayuda)

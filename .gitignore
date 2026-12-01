@@ -2,4 +2,9 @@
 .godot/
 /android/
 *.tmp
-export_presets.cfg
+
+# Builds exportados (se publican en las releases de GitHub, no en el repositorio)
+/builds/
+
+# Python
+__pycache__/

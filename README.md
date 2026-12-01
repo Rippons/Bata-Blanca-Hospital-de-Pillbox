@@ -21,6 +21,7 @@ El Dr. **Walter Pinkman** empieza como interno en el Hospital de Pillbox. Cada d
 | Tecla | Acción |
 |---|---|
 | WASD / flechas | Moverse |
+| Shift (mantener) | Correr (necesitas los zapatos deportivos de la tienda; gasta más energía) |
 | E o Espacio | Interactuar con lo que está cerca |
 | 1-9 o clic | Elegir opción en los menús · Esc cancela |
 | C | Abrir el celular (mensajes, tienda, banco) |
@@ -76,7 +77,7 @@ El Dr. **Walter Pinkman** empieza como interno en el Hospital de Pillbox. Cada d
 - 20 NPC con nombre propio y diálogos (E para hablar). Todos caminan por su zona, menos las enfermeras de mostrador (Erina en recepción y Lucía en urgencias).
 - Policías: **Alejandro Reyes** (entrada), **Jaiden Mendoza** (urgencias) y **John McClane** (pasillo). Médicos: **Dr. Maximiliano Brown** (urgencias), **Dr. Máximo Stone** y **Dr. Enzo Escobar** (pasillo), **Dr. Zacarías Flores** (vestidor, nervioso porque le gusta la oficial Dakota del LSPD) y Dr. Ramírez, **Dr. Wilder Noctis** (cafetería, el más perezoso) y el Dr. Salgado (dirección). También: Paola, el enfermero **Diego Quiroz** (siempre riéndose de los chistes de la señorita Sheyla), el camillero **Cristian Daniel**, Sofía, Doña Gloria, Don Ernesto, Samuel y Don Pedro.
 - Los textos se escriben letra por letra con un sonidito de voz retro distinto para cada personaje; E salta o avanza.
-- Música tranquila en el hospital y otra, más hogareña, en la casa. Efectos: altavoz, puertas, alarma, acierto, error, sirena, aplausos, llanto de bebé, truenos, guitarra y aguja. Tema propio del villano (Vance).
+- Música tranquila en el hospital y otra, más hogareña, en la casa. Efectos: altavoz, puertas, alarma, acierto, error, sirena, aplausos, llanto de bebé, truenos, guitarra, aguja y fanfarria de ascenso. Tema propio del villano (Vance).
 
 **Relaciones y diálogos con respuesta**
 - Muchas conversaciones terminan con respuestas para elegir. Cada NPC tiene un medidor de amistad (corazones junto a su nombre) que se guarda.
@@ -126,6 +127,21 @@ El Dr. **Walter Pinkman** empieza como interno en el Hospital de Pillbox. Cada d
 - La nevera se gasta al comer; se compra mercado o domicilio desde el celular. Mejoras: cafetera y cama nueva.
 - Celular (tecla C): mensajes de mamá, Lucía, Wilder, Diego y otros (algunos con respuesta), tienda y banco.
 - Sábado y domingo no hay turno: mercado, parque o visitar a mamá.
+
+## Correr, bebidas energéticas y ascensos
+- **Correr (movimiento especial):** con los **zapatos deportivos** ($180 en la tienda del celular), mantener **Shift** hace que Walter corra 1,6 veces más rápido, con nubes de polvo en los pies. Correr gasta 0,15 de energía extra por minuto de juego (2,5 veces lo normal) y no se puede con menos de 5 % de energía.
+- **Bebidas energéticas:** máximo **3 por día** en la máquina de la cafetería (+15 % de energía y más velocidad por 1 minuto).
+- **Celebración de ascenso:** después de cada ceremonia sale una pantalla de **¡ASCENDISTE!** con el nuevo rango, el nuevo sueldo, lo que se desbloquea, confeti y fanfarria (también al llegar a Director, antes de los créditos).
+
+## Builds exportados (Linux y Windows)
+El proyecto trae `export_presets.cfg` con dos presets (Linux x86_64 y Windows x86_64, con el `.pck` incrustado). Se necesitan las plantillas de exportación de Godot **4.5.stable** (*Editor › Manage Export Templates…*). Desde el editor: *Project › Export… › Export Project…*. Por línea de comandos:
+
+```
+godot --headless --path . --export-release "Linux" builds/linux/BataBlanca.x86_64
+godot --headless --path . --export-release "Windows" builds/windows/BataBlanca.exe
+```
+
+La carpeta `builds/` no se sube al repositorio: los ejecutables van adjuntos a las releases de GitHub. Las pruebas, las herramientas y los documentos no se incluyen en el build.
 
 ## Celular en pantalla
 

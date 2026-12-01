@@ -601,7 +601,7 @@ func _construir_cafeteria() -> void:
 	zona("snacks", "Máquina de snacks", Rect2(358, 116, 28, 24))
 	mueble(HOME + "Kitchen-Sheet.png", Rect2(1092, 0, 24, 48), Vector2(392, 122), true, 24, Color("8ef0a0"))
 	cartel("ENERGÍA", Vector2(380, 132), Color("0b5d1e"))
-	zona("energetica", "Bebida energética (1 por turno)", Rect2(382, 116, 24, 24))
+	zona("energetica", "Bebida energética (máx. %d por día)" % Juego.ENERGETICAS_POR_DIA, Rect2(382, 116, 24, 24))
 	# mesas
 	for pos in [Vector2(126, 214), Vector2(240, 220), Vector2(352, 214)]:
 		mueble(HOME + "Kitchen1-Sheet.png", Rect2(409, 15, 46, 33), pos, true, 22)
@@ -1300,14 +1300,16 @@ func _snacks() -> void:
 
 
 func _energetica() -> void:
-	if not Juego.una_vez_hoy_disponible("energetica"):
-		hud.mostrar("Ya tomaste una bebida energética en este turno. Más no es bueno para el corazón.", 3.5)
+	var clave := "energeticas_%d" % Juego.dia
+	var tomadas := int(Juego.flags.get(clave, 0))
+	if tomadas >= Juego.ENERGETICAS_POR_DIA:
+		hud.mostrar("Ya tomaste %d bebidas energéticas hoy. Más no es bueno para el corazón." % tomadas, 3.5)
 		return
-	var r: int = await hud.elegir("Bebida energética", "+15 % de energía y, durante 1 minuto, caminas más rápido. Solo 1 por turno.",
+	var r: int = await hud.elegir("Bebida energética", "+15 % de energía y, durante 1 minuto, caminas más rápido. Te quedan %d de %d hoy." % [Juego.ENERGETICAS_POR_DIA - tomadas, Juego.ENERGETICAS_POR_DIA],
 		["Tomar una (2 min)", "Cancelar"])
 	if r != 0:
 		return
-	Juego.una_vez_hoy("energetica")
+	Juego.flags[clave] = tomadas + 1
 	Juego.pasar_tiempo(2)
 	Juego.energia = minf(Juego.energia + 15.0, 100.0)
 	Juego.boost_hasta = Juego.minutos + 60.0

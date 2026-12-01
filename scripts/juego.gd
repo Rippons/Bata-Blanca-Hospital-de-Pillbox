@@ -54,6 +54,12 @@ var hora_alarma := 6 * 60
 var dinero := 200
 var comida := 6                 # comidas en la nevera
 var cafetera := false           # desayuno completo en 10 min
+var zapatos := false            # zapatos deportivos: permiten correr (Shift)
+var corriendo := false          # Walter está corriendo en este momento
+const PRECIO_ZAPATOS := 180
+const VEL_CORRER := 1.6         # multiplica la velocidad al correr
+const GASTO_CORRER := 0.15      # energía extra por minuto de juego corriendo
+const ENERGETICAS_POR_DIA := 3
 var cama_buena := false         # descansa 25 % más
 var bicicleta := false          # viaje de 12 min (cansa un poco)
 var auto := false               # viaje de 8 min ($10 de gasolina, a veces trancón)
@@ -127,6 +133,8 @@ func avanzar(mins: float) -> void:
 	higiene -= 0.05 * mins
 	if hambre < 25.0:
 		energia -= 0.10 * mins     # con hambre se cansa el doble
+	if corriendo:
+		energia -= GASTO_CORRER * mins   # correr cansa más
 	if fue_al_hospital and not turno_terminado:
 		estres += (0.045 if minutos >= FIN_TURNO else 0.02) * mins   # trabajar estresa (más de noche)
 	_limitar()
@@ -197,7 +205,14 @@ func velocidad_walter() -> float:
 		v *= 0.86
 	if minutos < boost_hasta:
 		v *= 1.35
+	if corriendo:
+		v *= VEL_CORRER
 	return v
+
+
+## Puede correr si tiene zapatos deportivos y le queda algo de energía.
+func puede_correr() -> bool:
+	return zapatos and energia > 5.0
 
 
 # --- Estrés ----------------------------------------------------------------------
@@ -428,6 +443,8 @@ func articulos_tienda() -> Array:
 		a.append(["cafetera", "Cafetera", 250, "Desayuno completo en 10 min"])
 	if not cama_buena:
 		a.append(["cama", "Cama nueva", 400, "Descansas 25 % más"])
+	if not zapatos:
+		a.append(["zapatos", "Zapatos deportivos", PRECIO_ZAPATOS, "Corres con Shift (gastas más energía)"])
 	if not bicicleta:
 		a.append(["bicicleta", "Bicicleta", PRECIO_BICI, "Al hospital en 12 min"])
 	if not auto:
@@ -464,6 +481,9 @@ func comprar(id: String) -> String:
 		"cama":
 			cama_buena = true
 			return "¡Cama nueva! Ahora descansas mejor."
+		"zapatos":
+			zapatos = true
+			return "¡Zapatos deportivos nuevos! Mantén Shift para correr (cansa más)."
 		"bicicleta":
 			bicicleta = true
 			return "¡Bicicleta nueva! Te espera junto a la cerca del patio."
@@ -680,6 +700,8 @@ func nueva_partida() -> void:
 	cafetera = false
 	cama_buena = false
 	bicicleta = false
+	zapatos = false
+	corriendo = false
 	auto = false
 	llanta_pinchada = false
 	medio_hoy = ""
@@ -701,7 +723,7 @@ func guardar() -> void:
 		"amistad": amistad, "favores": favores, "flags": _flags_persistentes(),
 		"especialidad": especialidad, "horas_estudio": horas_estudio, "dias_trabajados": dias_trabajados,
 		"dinero": dinero, "comida": comida, "cafetera": cafetera, "cama_buena": cama_buena,
-		"bicicleta": bicicleta, "auto": auto, "llanta_pinchada": llanta_pinchada,
+		"bicicleta": bicicleta, "zapatos": zapatos, "auto": auto, "llanta_pinchada": llanta_pinchada,
 		"mensajes": mensajes, "semana": semana, "derivados_semana": derivados_semana,
 	}
 	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.WRITE)
@@ -748,6 +770,7 @@ func cargar() -> bool:
 	cafetera = bool(datos.get("cafetera", false))
 	cama_buena = bool(datos.get("cama_buena", false))
 	bicicleta = bool(datos.get("bicicleta", false))
+	zapatos = bool(datos.get("zapatos", false))
 	auto = bool(datos.get("auto", false))
 	llanta_pinchada = bool(datos.get("llanta_pinchada", false))
 	mensajes = datos.get("mensajes", [])
@@ -870,6 +893,7 @@ func _crear_acciones() -> void:
 		"arriba": [KEY_W, KEY_UP], "abajo": [KEY_S, KEY_DOWN],
 		"izquierda": [KEY_A, KEY_LEFT], "derecha": [KEY_D, KEY_RIGHT],
 		"interactuar": [KEY_E, KEY_SPACE], "acelerar": [KEY_TAB], "celular": [KEY_C],
+		"correr": [KEY_SHIFT],
 	}
 	for accion in mapa:
 		if not InputMap.has_action(accion):

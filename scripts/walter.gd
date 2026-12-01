@@ -9,6 +9,7 @@ var camara: Camera2D
 var detector: Area2D
 var objetivo: Interactuable
 var bloqueado := false
+var _polvo_t := 0.0
 
 
 func _ready() -> void:
@@ -52,12 +53,38 @@ func _physics_process(delta: float) -> void:
 	var dir := Vector2.ZERO
 	if not bloqueado and not Juego.pausado:
 		dir = Input.get_vector("izquierda", "derecha", "arriba", "abajo")
+	Juego.corriendo = dir != Vector2.ZERO and Input.is_action_pressed("correr") and Juego.puede_correr()
 	velocity = dir * Juego.velocidad_walter()
 	move_and_slide()
 	if dir != Vector2.ZERO:
 		figura.mirando = dir
-	figura.caminar(dir != Vector2.ZERO, delta)
+	figura.caminar(dir != Vector2.ZERO, delta * (1.6 if Juego.corriendo else 1.0))
+	if Juego.corriendo:
+		_polvo_t -= delta
+		if _polvo_t <= 0.0:
+			_polvo_t = 0.09
+			_soltar_polvo()
 	_buscar_objetivo()
+
+
+## Nubecita de polvo en los pies al correr (game feel).
+func _soltar_polvo() -> void:
+	var p := Polvo.new()
+	p.position = position + Vector2(randf_range(-3, 3), 0)
+	p.z_index = -1
+	get_parent().add_child(p)
+
+
+class Polvo extends Node2D:
+	var _t := 0.0
+	func _process(d: float) -> void:
+		_t += d
+		position.y -= d * 6.0
+		queue_redraw()
+		if _t > 0.35:
+			queue_free()
+	func _draw() -> void:
+		draw_circle(Vector2.ZERO, 1.5 + _t * 7.0, Color(0.85, 0.82, 0.75, 0.55 * (1.0 - _t / 0.35)))
 
 
 func _unhandled_input(event: InputEvent) -> void:

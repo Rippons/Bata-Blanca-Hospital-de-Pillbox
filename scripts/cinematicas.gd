@@ -566,6 +566,7 @@ func ceremonia(rango: String) -> void:
 			await _decir(RivalVance.NOMBRE, ["(Desde la puerta) ¡Esto no se queda así, Pinkman!", "¡El próximo ascenso es MÍO! ¡Muajajaja!"])
 			await _decir("Dr. Salgado", ["Vance, deje de reírse así en mi oficina."])
 		Juego.musica(antes)
+	await celebracion(rango)
 	await _terminar()
 
 
@@ -611,6 +612,7 @@ func final_director() -> void:
 	Juego.flags["final_visto"] = true
 	Juego.sonido("aplausos", 1.0, 0.0)
 	await _decir("Dr. Salgado", ["Bienvenido a su oficina, Director Walter Pinkman."])
+	await celebracion("Director")
 	await creditos()
 	Juego.guardar()
 	h.hud.mostrar("¡Felicitaciones, Director Pinkman! Puedes seguir jugando: el hospital es tuyo.", 5.0)
@@ -785,3 +787,113 @@ func mama_gianna() -> void:
 	Juego.sumar_estres(-3)
 	await _terminar(false)
 	await h.ir_a_sala("urgencias", Vector2(200, 186))
+
+
+# --- Pantalla de celebración de ascenso --------------------------------------------------
+const NOVEDADES := {
+	"Residente": ["Consultorio propio (quinta puerta del pasillo)", "Casos e insumos de tu especialidad"],
+	"Especialista": ["Casos más difíciles de tu especialidad", "El equipo te pide consejo"],
+	"Jefe de servicio": ["Diriges a tu equipo de urgencias", "Tus amigos del hospital te respaldan"],
+	"Director": ["El Hospital de Pillbox es tuyo", "Salgado por fin cuida sus orquídeas"],
+}
+
+
+## Pantalla grande de «¡Ascendiste!» con confeti y fanfarria. Se cierra con E / Espacio / clic.
+func celebracion(rango: String) -> void:
+	var capa := Celebracion.new()
+	capa.rango = rango
+	capa.sueldo = int(Juego.PAGO_TURNO.get(rango, 0))
+	capa.novedades = NOVEDADES.get(rango, [])
+	h.add_child(capa)
+	Juego.sonido("fanfarria", 1.0, -2.0)
+	momento = "celebracion"
+	await capa.cerrada
+	momento = ""
+	capa.queue_free()
+
+
+class Celebracion extends CanvasLayer:
+	signal cerrada
+	var rango := ""
+	var sueldo := 0
+	var novedades: Array = []
+	var _confeti: Array = []
+	var _lienzo: Control
+	var _t := 0.0
+	var _listo := false
+	const COLORES := [Color("ffd166"), Color("ef476f"), Color("06d6a0"), Color("118ab2"), Color("f78c6b"), Color.WHITE]
+
+	func _ready() -> void:
+		layer = 25
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		var fondo := ColorRect.new()
+		fondo.color = Color(0.03, 0.06, 0.12, 0.0)
+		fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(fondo)
+		create_tween().tween_property(fondo, "color:a", 0.82, 0.4)
+		_lienzo = Control.new()
+		_lienzo.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_lienzo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lienzo.draw.connect(_dibujar)
+		add_child(_lienzo)
+		for i in 70:
+			_confeti.append([Vector2(randf() * 480.0, -randf() * 270.0), randf_range(30, 70), randf() * TAU, COLORES.pick_random()])
+		var caja := VBoxContainer.new()
+		caja.position = Vector2(40, 54)
+		caja.custom_minimum_size = Vector2(400, 0)
+		caja.add_theme_constant_override("separation", 3)
+		add_child(caja)
+		var titulo := _lab("¡ASCENDISTE!", 26, Color("ffd166"), caja)
+		_lab("Dr. Walter Pinkman", 10, Color("9fe6ff"), caja)
+		_lab(rango.to_upper(), 18, Color.WHITE, caja)
+		if sueldo > 0:
+			_lab("Nuevo sueldo: $%d por turno" % sueldo, 9, Color("06d6a0"), caja)
+		for n in novedades:
+			_lab("✚ " + n, 8, Color(1, 1, 1, 0.85), caja)
+		var pie := _lab("Pulsa E para continuar", 7, Color(1, 1, 1, 0.6), caja)
+		pie.custom_minimum_size.y = 18
+		titulo.pivot_offset = Vector2(200, 16)
+		titulo.scale = Vector2(0.2, 0.2)
+		var tw := create_tween()
+		tw.tween_property(titulo, "scale", Vector2(1.15, 1.15), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(titulo, "scale", Vector2.ONE, 0.15)
+		await get_tree().create_timer(0.8).timeout
+		_listo = true
+		if Juego.auto_dialogo:
+			await get_tree().create_timer(1.2).timeout
+			cerrada.emit()
+
+	func _lab(t: String, tam: int, color: Color, padre: Node) -> Label:
+		var l := Label.new()
+		l.text = t
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.custom_minimum_size = Vector2(400, 0)
+		l.add_theme_font_size_override("font_size", tam)
+		l.add_theme_color_override("font_color", color)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+		l.add_theme_constant_override("outline_size", 3)
+		padre.add_child(l)
+		return l
+
+	func _process(d: float) -> void:
+		_t += d
+		for c in _confeti:
+			c[0] += Vector2(sin(_t * 3.0 + c[2]) * 18.0, c[1]) * d
+			c[2] += d * 4.0
+			if c[0].y > 280.0:
+				c[0] = Vector2(randf() * 480.0, -8.0)
+		_lienzo.queue_redraw()
+
+	func _dibujar() -> void:
+		for c in _confeti:
+			var ancho := 2.0 + absf(sin(c[2])) * 2.0
+			_lienzo.draw_rect(Rect2(c[0], Vector2(ancho, 3)), c[3])
+
+	func _input(event: InputEvent) -> void:
+		if not _listo or Juego.auto_dialogo:
+			return
+		if event.is_action_pressed("interactuar") or event.is_action_pressed("ui_accept") \
+				or (event is InputEventMouseButton and event.pressed):
+			get_viewport().set_input_as_handled()
+			_listo = false
+			cerrada.emit()

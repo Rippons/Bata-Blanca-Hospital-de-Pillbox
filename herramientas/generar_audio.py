@@ -323,6 +323,20 @@ def sfx_aguja() -> np.ndarray:
     return x
 
 
+def sfx_fanfarria() -> np.ndarray:
+    """Fanfarria de ascenso: arpegio de trompetas en Do mayor y acorde final con redoble."""
+    x = np.zeros(int(2.6 * SR))
+    for k, (nota, ini, dur) in enumerate([("G4", 0.0, 0.14), ("C5", 0.15, 0.14), ("E5", 0.30, 0.14), ("G5", 0.45, 0.30),
+                                         ("E5", 0.78, 0.12), ("G5", 0.92, 0.9)]):
+        nota_en(x, ini, dur, nota, "cuadrada", 0.16, (0.005, 0.05, 0.7, 0.06), 0.25)
+        nota_en(x, ini, dur, nota, "triangulo", 0.08, (0.01, 0.05, 0.7, 0.06))
+    for f in acorde("C4", [0, 4, 7, 12]):
+        nota_en(x, 0.92, 1.4, f, "triangulo", 0.09, (0.02, 0.2, 0.6, 0.5))
+    for i in range(14):
+        nota_en(x, 0.6 + i * 0.022, 0.03, 180.0, "ruido", 0.05 + i * 0.006, (0.001, 0.02, 0.0, 0.01))
+    return pasa_bajos(x, 7000)
+
+
 def sfx_aplausos() -> np.ndarray:
     """Aplausos: muchos chasquidos cortos de ruido, 2.5 s."""
     rng = np.random.default_rng(11)
@@ -427,6 +441,7 @@ if __name__ == "__main__":
     guardar("musica_villano.wav", musica_villano(), 0.7)
     guardar("guitarra.wav", sfx_guitarra(), 0.7)
     guardar("aguja.wav", sfx_aguja(), 0.5)
+    guardar("fanfarria.wav", sfx_fanfarria(), 0.7)
     guardar("aplausos.wav", sfx_aplausos(), 0.8)
     guardar("llanto.wav", sfx_llanto(), 0.7)
     guardar("trueno.wav", sfx_trueno(), 0.9)

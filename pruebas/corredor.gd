@@ -117,9 +117,10 @@ func _ready() -> void:
 	Juego.respuestas_auto = [0]
 	await hosp.interactuar("energetica")
 	ok(Juego.velocidad_walter() > v0 and Juego.energia >= minf(en0 + 14.0, 100.0), "la bebida energética da energía y velocidad")
-	Juego.respuestas_auto = [0]
-	await hosp.interactuar("energetica")
-	ok(Juego.flags.has("energetica_%d" % Juego.dia), "solo una bebida energética por turno")
+	for k in 3:
+		Juego.respuestas_auto = [0]
+		await hosp.interactuar("energetica")
+	ok(int(Juego.flags.get("energeticas_%d" % Juego.dia, 0)) == 3, "máximo 3 bebidas energéticas por día")
 	for area in ["vestidor", "cafeteria", "direccion"]:
 		await hosp.interactuar("puerta_" + area)
 		ok(hosp.sala_actual == area, "pasillo → " + area)
@@ -852,6 +853,7 @@ func _ready() -> void:
 	ok(Juego.rango == "Especialista", "Jefe de servicio pide un equipo de amigos")
 	for n in ["Lucía", "Erina", "Cristian Daniel", "Diego Quiroz", "Jinu Blake", "Doña Luz"]:
 		Juego.amistad[n] = 6
+	vigilar_momento(h3, "celebracion", "celebracion_ascenso")
 	Juego.respuestas_auto = ["Tomar la capacitación (1 h 30 min)"]
 	h3.interactuar("tablon")
 	var vio_cer := false
@@ -937,6 +939,36 @@ func _ready() -> void:
 	Juego.respuestas_auto = [0]
 	await h4.rival.se_equivoca()
 	ok(RivalVance.respeto(), "Walter corrige a Vance en privado: rivalidad con respeto")
+
+	print("== Correr con zapatos deportivos")
+	await h4.ir_a_sala("pasillo", Vector2(300, 186))
+	Juego.energia = 80.0
+	Juego.zapatos = false
+	Input.action_press("derecha")
+	Input.action_press("correr")
+	await esperar(0.3)
+	var v_sin: float = h4.walter.velocity.length()
+	ok(not Juego.corriendo, "sin zapatos no se puede correr")
+	Input.action_release("correr")
+	Input.action_release("derecha")
+	Juego.dinero = 500
+	var msg_z: String = Juego.comprar("zapatos")
+	ok(Juego.zapatos and Juego.dinero == 500 - Juego.PRECIO_ZAPATOS and msg_z.contains("Shift"), "se compran los zapatos deportivos en la tienda del celular")
+	h4.walter.position = h4.SALAS["pasillo"]["origen"] + Vector2(200, 186)
+	var e_correr: float = Juego.energia
+	Input.action_press("derecha")
+	Input.action_press("correr")
+	await esperar(0.3)
+	await captura("v2_correr")
+	var v_con: float = h4.walter.velocity.length()
+	await esperar(2.0)
+	Input.action_release("correr")
+	Input.action_release("derecha")
+	var gasto_corriendo: float = e_correr - Juego.energia
+	ok(v_con > v_sin * 1.4, "con zapatos y Shift Walter corre (%.0f → %.0f px/s)" % [v_sin, v_con])
+	ok(gasto_corriendo > 0.2 * 2.3, "correr gasta más energía (%.2f en ~2,3 min)" % gasto_corriendo)
+	await esperar(0.2)
+	ok(not Juego.corriendo, "al soltar Shift deja de correr")
 
 	print("== Minijuegos clínicos")
 	h4.walter.position = h4.SALAS["urgencias"]["origen"] + Vector2(214, 150)
