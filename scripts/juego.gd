@@ -710,8 +710,22 @@ func nueva_partida() -> void:
 	derivados_semana = 0
 
 
+## Hay partida si el archivo existe y es un JSON válido (un archivo dañado no habilita «Continuar»).
 func hay_partida_guardada() -> bool:
-	return FileAccess.file_exists(RUTA_GUARDADO)
+	return not _leer_guardado().is_empty()
+
+
+## Lee user://partida.json sin dejar errores en el Debugger: si no existe o está dañado, devuelve {}.
+func _leer_guardado() -> Dictionary:
+	if not FileAccess.file_exists(RUTA_GUARDADO):
+		return {}
+	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.READ)
+	if f == null:
+		return {}
+	var json := JSON.new()
+	if json.parse(f.get_as_text()) != OK or typeof(json.data) != TYPE_DICTIONARY:
+		return {}
+	return json.data
 
 
 func guardar() -> void:
@@ -742,13 +756,8 @@ func _flags_persistentes() -> Dictionary:
 
 
 func cargar() -> bool:
-	if not hay_partida_guardada():
-		return false
-	var f := FileAccess.open(RUTA_GUARDADO, FileAccess.READ)
-	if f == null:
-		return false
-	var datos = JSON.parse_string(f.get_as_text())
-	if typeof(datos) != TYPE_DICTIONARY:
+	var datos := _leer_guardado()
+	if datos.is_empty():
 		return false
 	nueva_partida()
 	dia = int(datos.get("dia", 1))
