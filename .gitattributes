@@ -1,0 +1,15 @@
+# Normaliza los finales de línea en el repositorio (LF) y marca los binarios.
+* text=auto eol=lf
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.cfg text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.png binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.pdf binary
+*.docx binary
+*.zip binary
