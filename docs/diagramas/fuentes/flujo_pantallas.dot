@@ -1,0 +1,11 @@
+digraph Flujo { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=8];
+menu [label="Menú principal"]; casa [label="Casa (HUD)"]; frente [label="Frente de la casa"]; hosp [label="Hospital (HUD)\n8 salas"]; cel [label="Celular\n(superpuesto)"]; dlg [label="Diálogo / elección\n(superpuesto)"]; mini [label="Minijuego\n(superpuesto)"]; cele [label="¡Ascendiste!\n(superpuesto)"]; cred [label="Créditos finales"];
+menu -> casa [label="Nueva partida"]; menu -> casa [label="Continuar\n(cargar)"]; menu -> salir [label="Salir"]; opc [label="Opciones\n(volumen)"]; punt [label="Mejores turnos"]; credm [label="Créditos"]; pausa [label="Pausa\n(superpuesto)"]; derrota [label="DESPEDIDO\n(derrota)", fillcolor="#f3c1bd"];
+menu -> opc; menu -> punt; menu -> credm; opc -> menu; punt -> menu; credm -> menu;
+hosp -> pausa [label="Esc / P"]; casa -> pausa [label="Esc / P"]; pausa -> hosp [label="Continuar"]; pausa -> opc [label="Opciones"]; pausa -> casa [label="Reiniciar el día"]; pausa -> menu [label="Volver al menú"];
+hosp -> derrota [label="7 errores y\nreputación < 50"]; derrota -> casa [label="Reintentar el día"]; derrota -> menu [label="Volver al menú"]; salir [shape=ellipse, label="Fin del programa"];
+casa -> frente [label="puerta"]; frente -> casa [label="puerta"]; frente -> hosp [label="portón: viajar"]; hosp -> frente [label="fin del turno"];
+casa -> cel [label="C"]; hosp -> cel [label="C"]; cel -> hosp [label="C / Esc"];
+hosp -> dlg [label="E: hablar"]; dlg -> hosp [label="fin"]; hosp -> mini [label="tratar / examinar"]; mini -> hosp [label="resultado"];
+hosp -> cele [label="ceremonia"]; cele -> hosp [label="E"]; hosp -> cred [label="final Director"]; cred -> hosp [label="seguir jugando"];
+}

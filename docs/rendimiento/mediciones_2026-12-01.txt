@@ -1,0 +1,19 @@
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+V-Sync modo: 0 · llvmpipe (LLVM 20.1.2, 256 bits)
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+E1 corrida 1 {"fis_ms":2.84890038314177,"fps_min":23.0,"fps_prom":25.6973180076628,"mem_mb":44.1721811294556,"nodos":984.0,"objetos":2962.0,"proc_ms":47.607570881226} espera=3
+E2 corrida 1 {"fis_ms":1.2525,"fps_min":20.0,"fps_prom":31.3857142857143,"mem_mb":44.7418870925903,"nodos":927.0,"objetos":2907.0,"proc_ms":62.7679571428572} transicion_ms=3003
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+E1 corrida 2 {"fis_ms":1.73544444444444,"fps_min":23.0,"fps_prom":25.4761904761905,"mem_mb":45.0815744400024,"nodos":995.0,"objetos":2993.0,"proc_ms":48.2132976190477} espera=4
+E2 corrida 2 {"fis_ms":2.8343,"fps_min":21.0,"fps_prom":30.6,"mem_mb":44.7697458267212,"nodos":927.0,"objetos":2921.0,"proc_ms":56.5796} transicion_ms=3027
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+SCRIPT ERROR: Out of bounds get index '6' (on base: 'Array')
+E1 corrida 3 {"fis_ms":2.72783458646616,"fps_min":25.0,"fps_prom":26.3571428571429,"mem_mb":45.1141328811646,"nodos":995.0,"objetos":3009.0,"proc_ms":48.4703834586465} espera=4
+E2 corrida 3 {"fis_ms":2.21801449275362,"fps_min":20.0,"fps_prom":28.9710144927536,"mem_mb":44.7981195449829,"nodos":927.0,"objetos":2936.0,"proc_ms":69.9622608695653} transicion_ms=3037
+FIN_MEDICION

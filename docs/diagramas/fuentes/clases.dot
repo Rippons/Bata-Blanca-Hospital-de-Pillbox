@@ -1,0 +1,16 @@
+digraph Clases { rankdir=BT; node [shape=record, fontname="Helvetica", fontsize=8, style=filled, fillcolor="#fffbe6"]; edge [fontname="Helvetica", fontsize=8];
+Node2D [label="{Node2D}", fillcolor="#eeeeee"]; CB [label="{CharacterBody2D}", fillcolor="#eeeeee"]; Area [label="{Area2D}", fillcolor="#eeeeee"]; CL [label="{CanvasLayer}", fillcolor="#eeeeee"]; NodeB [label="{Node}", fillcolor="#eeeeee"];
+Sala [label="{Sala|+walter: Walter\l+hud: HUD\l+npcs: Dictionary\l+origen: Vector2\l|+persona(nombre, piel, ropa, ...) NPC\l+zona(id, etiqueta, r) Interactuable\l+hablar_con(nombre) void\l+interactuar(id) void\l+efecto_npc(nombre, efecto) void\l}"];
+Hospital [label="{hospital.gd|+SALAS: Dictionary\l+pacientes: Array\l+espera: Array\l+guardia_nocturna: bool\l|+ir_a_sala(destino, punto) void\l-_camilla(i) void\l-_tablon() void\l-_terminar_turno() void\l}"];
+Walter [label="{Walter|+figura: Personaje\l+bloqueado: bool\l|«signal» objetivo_cambiado(objetivo)\l-_physics_process(delta) void\l}"];
+NPC [label="{NPC|+nombre: String\l+zona_paseo: Rect2\l+musica: String\l|«signal» efecto_dialogo(nombre, efecto)\l+ir_a(puntos, vel, limite) void\l+hablar(hud, pos) void\l}"];
+Inter [label="{Interactuable|+id: String\l+etiqueta: String\l|«signal» usado(id)\l+usar() void\l}"];
+HUD [label="{HUD|«signal» opcion_elegida(indice)\l|+dialogo(quien, lineas) void\l+elegir(titulo, texto, opciones) int\l+mostrar(texto, seg) void\l}"];
+Mini [label="{Minijuego|+tipo: String\l|«signal» terminado(valor)\l+jugar(padre, tipo, paciente) float\l}"];
+Juego [label="{Juego «autoload»|+dia, minutos, energia, estres\l+reputacion, rango, dinero\l|+avanzar(mins) void\l+velocidad_walter() float\l+guardar() void\l+cargar() bool\l+ir_a(ruta, texto) void\l}"];
+Pers [label="{Personaje|+piel, ropa, pelo_hoja\l|+caminar(moviendo, delta) void\l}"];
+Cin [label="{Cinematicas|+momento: String\l|+ceremonia(rango) void\l+celebracion(rango) void\l+final_director() void\l}"];
+Rival [label="{RivalVance|+NOMBRE, MUSICA\l|+burla() void\l+robar() void\l+duelo_semanal(n) void\l}"];
+Sala -> Node2D [arrowhead=empty]; Hospital -> Sala [arrowhead=empty]; Walter -> CB [arrowhead=empty]; NPC -> CB [arrowhead=empty]; Inter -> Area [arrowhead=empty]; HUD -> CL [arrowhead=empty]; Mini -> CL [arrowhead=empty]; Juego -> NodeB [arrowhead=empty]; Pers -> Node2D [arrowhead=empty]; Cin -> NodeB [arrowhead=empty]; Rival -> NodeB [arrowhead=empty];
+Walter -> Sala [arrowhead=diamond, label="1"]; HUD -> Sala [arrowhead=diamond, label="1"]; NPC -> Sala [arrowhead=odiamond, label="*"]; Inter -> Sala [arrowhead=odiamond, label="*"]; Pers -> Walter [arrowhead=diamond]; Pers -> NPC [arrowhead=diamond]; Cin -> Hospital [arrowhead=diamond]; Rival -> Hospital [arrowhead=diamond];
+}

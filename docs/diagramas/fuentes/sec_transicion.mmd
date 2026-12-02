@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor J as Jugador
+    participant FC as frente_casa.gd
+    participant G as Juego (autoload)
+    participant ST as SceneTree
+    participant H as hospital.gd
+    J->>FC: interactuar("calle") · portón
+    FC->>FC: hud.elegir(medio: a pie / bici / auto)
+    FC->>G: viajar(medio) → minutos del viaje
+    FC->>G: ir_a("res://escenas/hospital.tscn", texto)
+    G->>G: fundir(1.0, texto) · Tween de fundido
+    G->>ST: change_scene_to_file(ruta)
+    ST->>H: _ready() → construir 8 salas, NPC y agenda
+    H->>G: llegar_al_hospital() · puntualidad y reputación
+    G->>G: fundir(0.0)
+    H-->>J: Walter aparece en recepción
