@@ -1544,6 +1544,7 @@ func _tablon() -> void:
 		var esp: String = Juego.ESPECIALIDADES[r]
 		await _accion(60, "Capacitación en %s…\n1 hora después" % esp)
 		Juego.rango = "Residente"
+		Menus.desbloquear_capitulo("Residente")
 		Juego.especialidad = esp
 		Juego.sonido("exito", 1.0, -4.0)
 		await cin.ceremonia("Residente")
@@ -1566,6 +1567,7 @@ func _tablon() -> void:
 		return
 	await _accion(90, "Capacitación para %s…\n1 hora y media después" % sig)
 	Juego.rango = sig
+	Menus.desbloquear_capitulo(sig)
 	Juego.sonido("exito", 1.0, -4.0)
 	await cin.ceremonia(sig)
 	hud.mostrar("Ahora eres %s. Tu sueldo sube a $%d por turno." % [sig, Juego.pago_por_turno()], 4.5)

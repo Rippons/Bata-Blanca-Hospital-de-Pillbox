@@ -173,6 +173,9 @@ Al salir de la casa, Walter aparece en su patio (`escenas/frente_casa.tscn`): ca
 
 El menú muestra el frente del Hospital de Pillbox (assets MetroCity: edificio, jardines, letrero, calle) con autos, patrullas y ambulancias pasando, y Walter esperando en la entrada.
 
+### Capítulos (los rangos como niveles)
+El botón **Capítulos** muestra los 5 rangos como capítulos: Interno, Residente, Especialista, Jefe de servicio y Director. Cada uno sube la dificultad (más casos y de mayor riesgo, el rival, el equipo que hay que formar y la evaluación final). Un capítulo se desbloquea al ascender a ese rango (se guarda en `user://ajustes.cfg`, sección `progreso`) y se puede volver a jugar desde su inicio: la partida arranca con los requisitos del rango ya cumplidos.
+
 ## Estructura
 
 ```

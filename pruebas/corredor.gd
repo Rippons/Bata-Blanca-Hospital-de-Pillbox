@@ -172,7 +172,8 @@ func _ready() -> void:
 	ok(hosp.sala_actual == "pasillo", "consultorios está cerrado")
 	await hosp.interactuar("puerta_urgencias")
 	ok(hosp.sala_actual == "urgencias", "pasillo → urgencias (primera puerta)")
-	Juego.minutos = hosp.agenda[0]["hora"] + 1.0
+	if hosp.espera.is_empty():   # si una charla opcional (p. ej. cubrir a Wilder) ya gastó tiempo, el paciente pudo llegar
+		Juego.minutos = hosp.agenda[0]["hora"] + 1.0
 	await esperar(0.3)
 	ok(hosp.espera.size() == 1 and hosp.pacientes[0] == null, "el paciente llega a la sala de espera, no directo a la camilla (%d en espera)" % hosp.espera.size())
 	var e0: Dictionary = hosp.espera[0]
@@ -1144,7 +1145,7 @@ func _ready() -> void:
 	var menu = get_tree().current_scene
 	var botones_m: Array = menu._botones.get_children().filter(func(b): return b is Button)
 	var textos: Array = botones_m.map(func(b): return b.text)
-	ok(textos == ["Nueva partida", "Continuar", "Mejores turnos", "Opciones", "Créditos", "Salir"], "el menú tiene Nueva partida, Continuar, Mejores turnos, Opciones, Créditos y Salir")
+	ok(textos == ["Nueva partida", "Continuar", "Capítulos", "Mejores turnos", "Opciones", "Créditos", "Salir"], "el menú tiene Nueva partida, Continuar, Capítulos, Mejores turnos, Opciones, Créditos y Salir")
 	await captura("v3_menu_principal")
 	for par in [["Opciones", "v3_opciones"], ["Mejores turnos", "v3_puntuaciones"], ["Créditos", "v3_creditos_menu"]]:
 		var nodo: String = "Puntuaciones" if par[0] == "Mejores turnos" else ("Creditos" if par[0] == "Créditos" else par[0])
@@ -1159,6 +1160,51 @@ func _ready() -> void:
 			await esperar(0.1)
 			t_m += 0.1
 		ok(se_abrio and not is_instance_valid(abierta), "«%s» se abre desde el menú y se cierra" % par[0])
+
+	print("== Capítulos (los rangos como niveles)")
+	var cfg_cap := ConfigFile.new()
+	cfg_cap.load(Menus.RUTA_AJUSTES)
+	cfg_cap.set_value("progreso", "capitulo", 0)
+	cfg_cap.save(Menus.RUTA_AJUSTES)
+	ok(Menus.capitulo_maximo() == 0, "sin progreso solo está disponible el capítulo 1 (Interno)")
+	Menus.desbloquear_capitulo("Especialista")
+	Menus.desbloquear_capitulo("Residente")
+	ok(Menus.capitulo_maximo() == 2, "al ascender se desbloquea el capítulo del rango y no baja con uno menor")
+	Menus.poner_volumen("Musica", 0.5)
+	Menus.guardar_ajustes()
+	ok(Menus.capitulo_maximo() == 2, "guardar los volúmenes no borra el progreso de capítulos")
+	Menus.poner_volumen("Musica", 1.0)
+	Menus.guardar_ajustes()
+	var pant_cap := Menus.Capitulos.new()
+	Juego.auto_dialogo = false
+	menu.add_child(pant_cap)
+	await esperar(0.3)
+	var habilitados: Array = []
+	for i in Juego.RANGOS.size():
+		habilitados.append(not (pant_cap.lista.get_node("Cap_%d" % i) as Button).disabled)
+	ok(habilitados == [true, true, true, false, false], "la pantalla Capítulos muestra 5 capítulos y bloquea los no alcanzados")
+	await captura("v3_capitulos")
+	pant_cap.cerrar("")
+	Juego.auto_dialogo = true
+	await esperar(0.2)
+	Juego.empezar_capitulo("Especialista")
+	ok(Juego.rango == "Especialista" and Juego.reputacion == Juego.REQUISITOS["Especialista"]["reputacion"] and Juego.dias_trabajados == 15 and Juego.especialidad != "",
+		"empezar el capítulo 3 arranca como Especialista con sus requisitos cumplidos")
+	ok(Juego.puede_ascender() == false and Juego.siguiente_rango() == "Jefe de servicio", "desde el capítulo 3 el siguiente objetivo es Jefe de servicio")
+	Juego.empezar_capitulo("Jefe de servicio")
+	ok(Juego.amigos_del_equipo() >= 4, "el capítulo 4 empieza con el equipo de 4 compañeros que pide el rango")
+	Juego.empezar_capitulo("Interno")
+	ok(Juego.rango == "Interno" and Juego.dia == 1 and Juego.reputacion < 150, "el capítulo 1 es una partida nueva normal")
+	Juego.respuestas_auto = ["capitulos:Residente"]
+	vigilar_nodo("Capitulos", "v3_capitulos_auto")
+	var boton_cap: Button = menu._botones.get_children().filter(func(b): return b is Button and b.text == "Capítulos")[0]
+	boton_cap.pressed.emit()
+	var t_cap := 0.0
+	while get_tree().current_scene == menu and t_cap < 15.0:
+		await esperar(0.2)
+		t_cap += 0.2
+	ok(Juego.rango == "Residente" and Juego.dia == 7, "elegir «Capítulo 2» en el menú empieza como Residente (día %d)" % Juego.dia)
+	await esperar(1.5)
 
 	print("== Derrota: despedido por errores")
 	Juego.nueva_partida()
