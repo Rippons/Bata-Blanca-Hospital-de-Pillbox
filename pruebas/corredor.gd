@@ -1115,6 +1115,17 @@ func _ready() -> void:
 	await esperar(3.0)
 	ok(get_tree().current_scene.scene_file_path.ends_with("casa.tscn") and not get_tree().paused, "«Reiniciar el día» vuelve a la última partida guardada")
 
+	print("== Partida guardada dañada (DEF-10)")
+	var copia_p := FileAccess.get_file_as_string(Juego.RUTA_GUARDADO)
+	var f_d := FileAccess.open(Juego.RUTA_GUARDADO, FileAccess.WRITE)
+	f_d.store_string("{esto no es json válido ")
+	f_d = null
+	ok(not Juego.hay_partida_guardada() and not Juego.cargar(), "un partida.json dañado no habilita Continuar ni se carga (sin errores en el Debugger)")
+	var f_r := FileAccess.open(Juego.RUTA_GUARDADO, FileAccess.WRITE)
+	f_r.store_string(copia_p)
+	f_r = null
+	ok(Juego.hay_partida_guardada(), "con el archivo válido vuelve a haber partida para continuar")
+
 	print("== Tabla de puntuaciones")
 	var f_p := FileAccess.open(Menus.RUTA_PUNTUACIONES, FileAccess.WRITE)
 	f_p.store_string("[{esto no es json")
