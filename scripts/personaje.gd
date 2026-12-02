@@ -74,12 +74,18 @@ var _texturas := {}
 
 
 class EfectoOlor extends Node2D:
-	var nivel := 0
+	## Optimización: solo se procesa cuando hay olor (antes ~30 nodos corrían _process cada cuadro sin dibujar nada).
+	var nivel := 0:
+		set(v):
+			nivel = v
+			set_process(v > 0)
+			queue_redraw()
 	var _t := 0.0
+	func _ready() -> void:
+		set_process(nivel > 0)
 	func _process(delta: float) -> void:
 		_t += delta
-		if nivel > 0:
-			queue_redraw()
+		queue_redraw()
 	func _draw() -> void:
 		if nivel == 0:
 			return

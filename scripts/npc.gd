@@ -56,7 +56,21 @@ func _ready() -> void:
 	figura.mirando = mirada_base
 
 
+## Optimización: un NPC que solo pasea y está fuera de la cámara (p. ej. en otra sala del hospital)
+## no mueve su cuerpo ni anima su figura; vuelve a pasear apenas entra en pantalla.
+## Los que siguen una ruta (pacientes, cinemáticas) siempre se mueven.
+const MARGEN_PANTALLA := 48.0
+
+
+func en_pantalla() -> bool:
+	var visible_rect := get_canvas_transform().affine_inverse() * get_viewport_rect()
+	return visible_rect.grow(MARGEN_PANTALLA).has_point(global_position)
+
+
 func _physics_process(delta: float) -> void:
+	if ruta.is_empty() and not guion and not hablando and not en_pantalla():
+		velocity = Vector2.ZERO
+		return
 	if quieto or hablando or Juego.pausado or (guion and ruta.is_empty()):
 		velocity = Vector2.ZERO
 		figura.caminar(false, delta)

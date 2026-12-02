@@ -215,6 +215,9 @@ godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.j
 
 En el editor también se pueden correr desde el panel **GUT** (el plugin queda activado). Los presets de exportación excluyen `test/` y `addons/gut/`.
 
+## Rendimiento
+`pruebas/medir_rendimiento.tscn` mide tres escenarios (urgencias en hora pico, pasillo y transición casa → hospital) con FPS, tiempos de proceso y física, *draw calls*, primitivas y objetos dibujados. Optimizaciones aplicadas: el fondo se divide en un trozo por sala para que el motor descarte las salas que no se ven, los NPC que pasean fuera de cámara no se mueven y el efecto de olor solo procesa cuando hay olor. Resultados en `docs/rendimiento/optimizacion_2026-12-01.md` (−50 % a −64 % de primitivas por cuadro).
+
 ## Pendiente para la versión 2
 
 - Decisiones del Director y finales alternativos.
