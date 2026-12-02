@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor J as Jugador
+    participant H as hospital.gd
+    participant G as Juego (autoload)
+    participant C as Cinematicas
+    participant CE as Celebracion (CanvasLayer)
+    J->>H: interactuar("tablon")
+    H->>G: siguiente_rango() / puede_ascender()
+    G-->>H: true
+    H->>H: hud.elegir("Tomar la capacitación")
+    H->>G: rango = siguiente
+    H->>C: ceremonia(rango)
+    C->>C: _ir("direccion") · Salgado entrega el carné
+    C->>CE: celebracion(rango) · fanfarria y confeti
+    J->>CE: pulsa E
+    CE-->>C: «signal» cerrada
+    C-->>H: _terminar() · Walter vuelve a su sala

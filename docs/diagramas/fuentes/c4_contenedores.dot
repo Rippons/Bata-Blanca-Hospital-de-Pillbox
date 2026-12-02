@@ -1,0 +1,9 @@
+digraph C4cont { rankdir=LR; node [fontname="Helvetica", fontsize=10]; compound=true;
+jugador [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Jugador\n[Persona]"];
+subgraph cluster_sis { label="Bata Blanca [Sistema]"; fontname="Helvetica"; style=dashed;
+ exe [shape=box, style="rounded,filled", fillcolor="#1168bd", fontcolor=white, label="Ejecutable\n[Godot 4.5 runtime]\nBataBlanca.exe / .x86_64"];
+ pck [shape=box, style="rounded,filled", fillcolor="#1168bd", fontcolor=white, label="Paquete de recursos\n[.pck incrustado]\nescenas, scripts, arte, audio"];
+ save [shape=cylinder, style=filled, fillcolor="#438dd5", fontcolor=white, label="Partida guardada\n[JSON en user://]\npartida.json"];
+}
+jugador -> exe [label="teclado, ratón"]; exe -> pck [label="carga recursos"]; exe -> save [label="guarda / carga\n(al dormir y al continuar)"];
+}

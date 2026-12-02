@@ -1,0 +1,5 @@
+Prueba manual de fiabilidad del guardado — 2026-12-01
+
+Antes (commit c988fc4): con user://partida.json dañado, hay_partida_guardada() = true, cargar() = false y el Debugger mostraba "ERROR: Parse JSON failed. Error at line 0: Expected key" (DEF-10).
+Después (PR #1, commit 89625cd): hay_partida_guardada() = false, cargar() = false y sin errores; verificado también por la prueba automática (bloque "Partida guardada dañada (DEF-10)").
+Archivo ausente: hay_partida_guardada() = false, cargar() = false, sin errores (antes y después).

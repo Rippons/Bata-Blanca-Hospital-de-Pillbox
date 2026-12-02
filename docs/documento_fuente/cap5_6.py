@@ -1,0 +1,145 @@
+from gen_base import *
+from datos_req import *
+
+CHECKS = open("/tmp/checks.txt").read().splitlines()
+
+
+def capitulo5():
+    h1("Capítulo 5. Construcción")
+    h2("5.1 Estándar de codificación")
+    p("El código sigue la guía de estilo oficial de GDScript (Godot Engine, s. f.-b): archivos y carpetas en snake_case (`hospital.gd`, `frente_casa.gd`); `class_name` en PascalCase (`Walter`, `NPC`, `Minijuego`, `RivalVance`); funciones y variables en snake_case (`ir_a_sala`, `pago_horas_extra`); constantes en CONSTANT_CASE (`FIN_TURNO`, `VEL_CORRER`, `ENERGETICAS_POR_DIA`); señales en tiempo pasado o participio (`usado`, `terminado`, `cerrado`, `objetivo_cambiado`). Se usa tipado estático en la gran mayoría de declaraciones (1259 declaraciones con tipo o `:=` frente a 19 sin tipo) y comentarios de documentación `##` en clases y funciones públicas.")
+    p("**Reglas propias del grupo:** identificadores y comentarios en español; nombres de personajes con su nombre completo como clave (`\"Dr. Bruno Vance\"`); cada sistema nuevo debe agregar verificaciones a `pruebas/corredor.gd`. **Cómo se verificó:** ejecución de la prueba automática y revisión del analizador de GDScript al abrir el proyecto. **Vacío declarado:** no hubo revisión del estándar en pull requests porque no se usaron pull requests.")
+    h2("5.2 Estructura de carpetas y nombres")
+    codigo(["Bata-Blanca-Hospital-de-Pillbox/",
+            "├── project.godot · export_presets.cfg · README.md · CHANGELOG.md · .gitignore",
+            "├── arte/          exterior/, interior/, personajes/ (+ CREDITOS.md con licencias)",
+            "├── audio/         *.wav (música y efectos propios)",
+            "├── escenas/       menu.tscn, casa.tscn, frente_casa.tscn, hospital.tscn",
+            "├── scripts/       juego.gd (autoload) y 19 scripts más",
+            "├── pruebas/       prueba.tscn + corredor.gd (prueba automática), medir_rendimiento.*",
+            "├── herramientas/  generar_audio.py",
+            "└── docs/          narrativa/, adr/, diagramas/, pruebas/, rendimiento/, evidencias/, playtesting/"])
+    p("**Diferencias con la estructura mínima del parcial (vacío declarado):** las carpetas se llaman `escenas/`, `pruebas/` y `arte/` en lugar de `scenes/`, `test/` y `assets/`; no existen `addons/` ni `icon.svg`. `.gitattributes` y `.github/pull_request_template.md` se agregaron en el PR #2.")
+    h2("5.3 Control de versiones")
+    tabla("Estado del control de versiones (1 dic 2026)", ["Práctica exigida", "Estado real", "Evidencia"], [
+        ["Rama main protegida con aprobación obligatoria", "No configurada", "Settings › Branches del repositorio"],
+        ["Ramas feature/ y fix/", "Desde el 1 dic 2026: fix/guardado-danado, chore/plantillas-repo y docs/documento-v2; antes, todo directo en main", "`git branch -a`, pestaña Pull requests"],
+        ["Conventional Commits", "Parcial: 32 de 37 commits la siguen (todos desde el 1 dic)", "`git log --format=%s`"],
+        ["Pull requests revisados (≥ 12; 3 por integrante)", "PR #1 y #2 integrados sin revisión de otro integrante; ninguno revisado todavía", f"{URL}/pulls?q=is%3Apr"],
+        ["Tags v1.0.0, v1.1.0, v1.2.0 y v2.0.0", "Ningún tag publicado", "`git ls-remote --tags origin`"],
+        ["Releases con build adjunto", "Ninguna release; builds exportados localmente", "Pestaña Releases"],
+        [".gitignore excluye .godot/", "Sí (.godot/, builds/, __pycache__/)", "`.gitignore`"],
+        [".gitattributes normaliza finales de línea", "Sí (PR #2)", "`.gitattributes`"],
+    ], [5.5, 5.5, 5.5],
+        nota_txt="Este estado se declara tal cual; el plan para cumplir cada práctica está en el capítulo 8.")
+    h2("5.4 Gestión de configuración")
+    tabla("Elementos de configuración", ["Elemento", "Versión", "Uso"], [
+        ["Godot Engine (editor)", "4.5.stable.official.876b29033", "Desarrollo y exportación"],
+        ["Plantillas de exportación", "4.5.stable (Linux x86_64 y Windows x86_64)", "Builds"],
+        ["Renderizador", "GL Compatibility", "`project.godot`"],
+        ["Lenguaje", "GDScript (Godot 4.5)", "Todo el código del juego"],
+        ["Python + numpy", "3.13 / numpy 2.5.3", "`herramientas/generar_audio.py`"],
+        ["Graphviz / mermaid-cli", "2.43.0 / 11.16.0", "Diagramas de `docs/diagramas/fuentes/`"],
+        ["LibreOffice", "24.2.7", "Generación del PDF de este documento"],
+        ["Git", "2.43.0", "Control de versiones"],
+        ["Integración continua (opcional)", "No se usa", "—"],
+        ["Otros complementos y dependencias", "Ninguno (sin addons/)", "—"],
+    ], [5, 5.5, 6])
+    h2("5.5 Deuda técnica")
+    tabla("Registro de deuda técnica", ["ID", "Ubicación", "Descripción", "Causa", "Impacto", "Plan de pago"], [
+        ["DT-01", "`scripts/hospital.gd`", "Archivo de 2887 líneas que mezcla salas, pacientes, historias y efectos", "Crecimiento rápido por iteración", "Difícil de revisar y de defender", "Separar pacientes, historias y salas en scripts propios"],
+        ["DT-02", "`scripts/juego.gd`", "El autoload concentra reloj, estado, audio, guardado y escenas (908 líneas)", "ADR-001", "Acoplamiento alto", "Extraer gestores de audio y de guardado"],
+        ["DT-03", "`hospital.gd` (paciente)", "Estados como cadenas de texto", "Simplicidad inicial", "Errores de escritura no los detecta el analizador", "Usar un enum de estados"],
+        ["DT-04", "`pruebas/`", "Sin pruebas unitarias con GUT o gdUnit4", "ADR-006", "No cumple 13.2 del parcial", "Instalar GUT 9.5.0 y escribir 25 pruebas"],
+        ["DT-05", "`juego.gd` `_crear_acciones()`", "Input Map creado por código y capas de colisión sin nombre", "Construcción por código", "No se ve en Project Settings", "Definir acciones y capas en Project Settings"],
+        ["DT-06", "Varios scripts", "19 declaraciones sin tipo estático", "Tipos de retorno de corrutinas", "Advertencias posibles", "Tipar o anotar con comentarios"],
+        ["DT-07", "Raíz del repositorio", "Nombres de carpetas en español distintos a la estructura pedida", "Convención del grupo", "Incoherencia con el parcial", "Renombrar o declarar la equivalencia"],
+        ["DT-08", "`juego.gd` `sonido()`, `musica()`", "Todo el audio iba al bus Master", "No se definieron buses", "Sin control de volumen", "Pagada en 02156e4: buses Musica y SFX y Opciones"],
+        ["DT-09", "`juego.gd`, `casos.gd`", "Precios, requisitos y premios fijos en el código", "Rapidez", "Ajustes requieren editar código", "Mover a un Resource de configuración"],
+        ["DT-10", "`juego.gd` `cargar()`", "Archivo dañado dejaba error de JSON en el Debugger", "`JSON.parse_string` imprime el error", "Incumplía RNF-08", "Pagada en el PR #1 (`_leer_guardado()`)"],
+    ], [1.2, 2.6, 3.6, 2.6, 2.6, 3.9], tam=7.5)
+
+
+def capitulo6():
+    h1("Capítulo 6. Calidad y pruebas")
+    h2("6.1 Plan de pruebas")
+    tabla("Plan de pruebas (ISO/IEC/IEEE 29119-3)", ["Elemento", "Contenido"], [
+        ["Objetivo y alcance", "Verificar los 32 RF y 10 RNF del build 2.0.0. No se prueba la versión web (no existe)."],
+        ["Elementos de prueba", "Escenas `menu`, `casa`, `frente_casa`, `hospital` y sus scripts; commit 02156e4; builds Linux y Windows."],
+        ["Tipos de prueba y técnica", "Integración y regresión automática (`pruebas/corredor.gd`); funcionales (casos CP-01 a CP-43); rendimiento (Debugger › Monitors); usabilidad (playtesting, pendiente); aceptación (sustentación)."],
+        ["Entorno", "Contenedor Linux x86_64, Intel Xeon 2,1 GHz (2 núcleos), 7,8 GB RAM, sin GPU (llvmpipe), Xvfb; Godot 4.5.stable. Equipo de referencia con GPU: pendiente de definir."],
+        ["Criterios de entrada", "Proyecto importa sin errores de análisis; build exportado desde el commit evaluado."],
+        ["Criterios de salida", "Prueba automática con 0 fallos; ≥ 95 % de casos funcionales aprobados; ningún defecto crítico o alto abierto."],
+        ["Roles", "Elkin Pérez (responsable de pruebas), desarrolladores (correcciones)."],
+        ["Calendario", "Prueba automática en cada cambio; ronda de playtesting antes de v1.2.0 y otra antes de v2.0.0."],
+    ], [3.5, 13])
+    h2("6.2 Pruebas automatizadas")
+    p("**Vacío declarado:** no se usan GUT ni gdUnit4 (ADR-006, DT-04); por tanto no hay 25 pruebas unitarias ni reporte JUnit. En su lugar, la escena `pruebas/prueba.tscn` ejecuta `pruebas/corredor.gd`, una prueba automática de recorrido que juega diez días de partida y verifica **249 condiciones en 29 bloques**. Se ejecuta por línea de comandos:")
+    codigo(['xvfb-run -a godot --path . --rendering-driver opengl3 res://pruebas/prueba.tscn'])
+    bloques = []
+    actual = None
+    for l in CHECKS:
+        if l.startswith("== "):
+            actual = [l[3:], 0]; bloques.append(actual)
+        elif actual:
+            actual[1] += 1
+    tabla("Resultado de la prueba automática por bloque (1 dic 2026, commit 3f71c7a)", ["Bloque", "Verificaciones", "Aprobadas", "Fallidas"],
+          [[b[0], b[1], b[1], 0] for b in bloques] + [["**Total**", sum(b[1] for b in bloques), sum(b[1] for b in bloques), 0]],
+          [10, 2.2, 2.2, 2.1], tam=8,
+          nota_txt="Reporte completo en `docs/pruebas/reporte_prueba_automatica_2026-12-01.txt`.")
+    h2("6.3 Casos de prueba funcionales")
+    filas = []
+    for c in CP:
+        res = RESULTADOS_CP.get(c[0], "Pasa")
+        filas.append([c[0], c[1], c[2], c[3], c[4], c[5], c[6], f"{res} · 3f71c7a · 2026-12-01 · " + ("prueba automática" if c[0] not in RESULTADOS_CP else "manual")])
+    tabla("Casos de prueba funcionales", ["ID", "Caso", "RF/RNF", "HU", "Precondición", "Pasos", "Resultado esperado", "Resultado (build · fecha · ejecutó)"],
+          filas, [1.1, 2.3, 1.3, 1.2, 2.4, 2.6, 2.9, 2.7], tam=7,
+          nota_txt="49 casos; 47 pasan, 1 falla (CP-40, rendimiento sin GPU) y 1 pasa solo en Linux (CP-42): 98 % de aprobación contando CP-42 como aprobado. Las verificaciones exactas de cada caso automático están en el Anexo B. Vacío declarado: no hay casos de tres niveles porque la progresión es por rangos.")
+    h2("6.4 Rendimiento y optimización")
+    p("Mediciones reales del 1 de diciembre de 2026 sobre el build del commit c988fc4 (antes de agregar los menús) con `pruebas/medir_rendimiento.tscn`, que lee los monitores del Debugger (`Performance.get_monitor`). **V-Sync:** el controlador del contenedor no permite cambiarla (modo 0, desactivada). Datos crudos en `docs/rendimiento/mediciones_2026-12-01.txt`.")
+    tabla("Resultados de rendimiento (tres corridas por escenario, antes de optimizar)", ["Escenario", "Corrida", "FPS prom.", "FPS mín.", "Proceso (ms)", "Física (ms)", "Memoria (MB)", "Nodos", "Objetos"], [
+        ["E1 · Urgencias en hora pico (6 en espera, 3 camillas)", "1", "25,7", "23", "47,6", "2,85", "44,2", "984", "2962"],
+        ["", "2", "25,5", "23", "48,2", "1,74", "45,1", "995", "2993"],
+        ["", "3", "26,4", "25", "48,5", "2,73", "45,1", "995", "3009"],
+        ["", "**Promedio**", "**25,8**", "**23,7**", "**48,1**", "**2,44**", "**44,8**", "991", "2988"],
+        ["E2 · Transición casa → hospital (3 s)", "1", "31,4", "20", "62,8", "1,25", "44,7", "927", "2907"],
+        ["", "2", "30,6", "21", "56,6", "2,83", "44,8", "927", "2921"],
+        ["", "3", "29,0", "20", "70,0", "2,22", "44,8", "927", "2936"],
+        ["", "**Promedio**", "**30,3**", "**20,3**", "**63,1**", "**2,10**", "**44,8**", "927", "2921"],
+    ], [4.3, 1.5, 1.4, 1.4, 1.7, 1.5, 1.7, 1.4, 1.6], tam=7.5,
+        nota_txt="Duración de la transición: 3003, 3027 y 3037 ms. Análisis de coherencia: el tiempo de proceso promedio (48 ms en E1) es mayor que 1000/FPS (39 ms) porque el monitor de FPS promedia por segundo y el de proceso se muestrea cada cuadro, incluidos los picos; el resultado está dominado por el renderizado por software y no representa un PC con GPU.")
+    figura("FPS promedio y mínimo por corrida", IMG + "rendimiento.png", 15)
+    p("**Optimización (vacío declarado):** todavía no se ha hecho el análisis con la pestaña Profiler ni la corrección en un pull request de tipo `perf` con mediciones después del cambio (RP-08). Candidato identificado por inspección: `hospital.gd` recalcula la lista de tareas y revisa eventos en cada cuadro (`_process`), lo que puede reducirse a una vez por minuto de juego.")
+    h2("6.5 Usabilidad y playtesting")
+    p("**Vacío declarado:** no se han hecho sesiones de playtesting. Están preparados el protocolo y las plantillas (Anexo D y `docs/playtesting/`) para dos rondas de cinco testers externos más uno de reserva: primera ronda sobre una versión intermedia y segunda sobre el build con correcciones.")
+    tabla("Hallazgos de playtesting", ["ID", "Ronda", "Tester", "Hallazgo", "Severidad", "Cambio y PR"], [
+        ["—", "—", "—", "Sin sesiones realizadas a la fecha", "—", "—"],
+    ], [1.3, 1.5, 1.8, 6.5, 2, 3.4])
+    h2("6.6 Registro de defectos")
+    tabla("Registro de defectos", ["ID", "Descripción", "Severidad", "Origen", "Corrección", "Estado"], [
+        ["DEF-01", "Los autos del exterior en el menú de inicio se veían en reversa (dos veces)", "Media", "Revisión del equipo", "Commits edc30c7 y d628420", "Cerrado"],
+        ["DEF-02", "Los autos de los dos carriles se superponían", "Baja", "Revisión del equipo", "Commit edc30c7", "Cerrado"],
+        ["DEF-03", "Los nombres de las apps del celular se superponían a los íconos", "Baja", "Revisión del equipo", "Commit 5a8c75a", "Cerrado"],
+        ["DEF-04", "En la cinemática de la broma la cámara no seguía a Diego y Jinu; Diego se trababa con Walter", "Media", "Revisión del equipo", "Commit a5a5203", "Cerrado"],
+        ["DEF-05", "Doña Luz solo volteaba a mirar y no conversaba", "Alta", "Revisión del equipo", "Commit f91488f + verificación automática", "Cerrado"],
+        ["DEF-06", "El Dr. Vance aparecía fuera de la pantalla en la cafetería", "Media", "Revisión del equipo", "Commit ca7e7c9 + verificación automática", "Cerrado"],
+        ["DEF-07", "Varias alfombras superpuestas bajo el escritorio de Salgado", "Baja", "Revisión del equipo", "Commit c5bf97f", "Cerrado"],
+        ["DEF-08", "Dirección de caminata y pelo de los médicos incorrectos", "Baja", "Revisión del equipo", "Commit fb55941", "Cerrado"],
+        ["DEF-09", "El aviso «E: …» se veía durante diálogos y menús", "Baja", "Revisión del equipo", "Commit 706de07", "Cerrado"],
+        ["DEF-10", "Con un `partida.json` dañado, «Continuar» no hacía nada y el Debugger mostraba «Parse JSON failed»", "Media", "Prueba manual (CP-43)", "PR #1 (89625cd) + verificación automática", "Cerrado"],
+        ["DEF-11", "El rendimiento no llega a 60 FPS en el equipo sin GPU", "Media", "Prueba de rendimiento (CP-40)", "Medir en equipo con GPU; optimizar", "Abierto"],
+        ["DEF-12", "El texto de la máquina de bebidas energéticas mostraba «String formatting error» por un «%» sin escapar", "Baja", "Salida de la prueba automática", "Commit 02156e4 («%%»)", "Cerrado"],
+    ], [1.4, 6.3, 1.5, 2.4, 3.1, 1.8], tam=7.5,
+        nota_txt="Estados válidos: abierto, en progreso, resuelto, verificado y cerrado. Los defectos cerrados se verificaron con la prueba automática del 1 dic 2026.")
+    h2("6.7 Matriz de trazabilidad")
+    filas = []
+    for r in RF:
+        filas.append([r[0], r[3], "Cap. 4", r[5], r[7], ", ".join(r[6]), "Pasa"])
+    for r in RNF:
+        res = "Pasa" if r[6].startswith("Cumple") else ("No verificado" if r[6].startswith("No verificado") else ("Sin datos" if r[6].startswith("No medido") else "Parcial"))
+        filas.append([r[0], "Acta / ISO 25010", "Cap. 4", "Ver Tabla de RNF", "—", ", ".join(r[7]) if r[7] else "—", res])
+    tabla("Matriz de trazabilidad", ["Req.", "Origen", "Diseño", "Implementación (escena · script · función)", "HU", "Prueba", "Resultado"],
+          filas, [1.3, 2, 1.4, 6.4, 1.2, 2.4, 1.8], tam=7)
+    total = len(RF) + len(RNF)
+    con_prueba = len(RF) + sum(1 for r in RNF if r[7])
+    p(f"**Resumen de cobertura:** {total} requisitos ({len(RF)} RF y {len(RNF)} RNF); {con_prueba} con al menos una prueba ({round(con_prueba * 100 / total)} %); los {len(RF)} RF pasan; de los RNF, 7 cumplen, 1 es parcial (RNF-06), 1 no está verificado (RNF-01) y 1 no tiene datos (RNF-04, depende del playtesting).")

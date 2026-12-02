@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Quieto
+    Quieto --> Caminando: dirección pulsada
+    Caminando --> Quieto: sin dirección
+    Caminando --> Corriendo: Shift [zapatos y energía > 5]
+    Corriendo --> Caminando: suelta Shift / energía ≤ 5
+    Corriendo --> Quieto: sin dirección
+    Quieto --> Bloqueado: diálogo, menú, celular, cinemática
+    Caminando --> Bloqueado: E sobre una zona
+    Bloqueado --> Quieto: termina la acción

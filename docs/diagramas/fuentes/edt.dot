@@ -1,0 +1,10 @@
+digraph EDT { rankdir=LR; nodesep=0.12; ranksep=0.5; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", fontname="Helvetica", fontsize=10]; edge [arrowhead=none];
+P [label="1. Bata Blanca v2.0.0", fillcolor="#1b4f80", fontcolor=white];
+E1 [label="1.1 Gestión del proyecto"]; E2 [label="1.2 Diseño del juego"]; E3 [label="1.3 Construcción"]; E4 [label="1.4 Calidad y pruebas"]; E5 [label="1.5 Despliegue y cierre"];
+P -> {E1 E2 E3 E4 E5};
+E1 -> {a1 [label="1.1.1 Acta y alcance"] a2 [label="1.1.2 Iteraciones y tablero"] a3 [label="1.1.3 Riesgos y RACI"]};
+E2 -> {b1 [label="1.2.1 Historia y personajes"] b2 [label="1.2.2 Mecánicas y reglas"] b3 [label="1.2.3 UI/UX y wireframes"] b4 [label="1.2.4 Arte y audio"]};
+E3 -> {c1 [label="1.3.1 Jugador y movimiento"] c2 [label="1.3.2 Hospital, casos y NPC"] c3 [label="1.3.3 Casa, celular y economía"] c4 [label="1.3.4 Cinemáticas y eventos"] c5 [label="1.3.5 Guardado"] c6 [label="1.3.6 Menús e interfaz"]};
+E4 -> {d1 [label="1.4.1 Prueba automatizada"] d2 [label="1.4.2 Casos funcionales"] d3 [label="1.4.3 Rendimiento"] d4 [label="1.4.4 Playtesting"]};
+E5 -> {e1 [label="1.5.1 Builds y releases"] e2 [label="1.5.2 Manuales"] e3 [label="1.5.3 Documento 2.0"]};
+}

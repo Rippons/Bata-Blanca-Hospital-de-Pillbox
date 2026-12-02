@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor J as Jugador
+    participant C as casa.gd
+    participant G as Juego (autoload)
+    participant F as FileAccess (user://partida.json)
+    participant M as menu.gd
+    J->>C: interactuar("cama") · dormir
+    C->>G: dormir(desmayado)
+    G->>G: avanza al día siguiente, recupera energía y baja el estrés
+    G->>G: guardar()
+    G->>F: FileAccess.open(RUTA_GUARDADO, WRITE)
+    G->>F: store_string(JSON.stringify(datos))
+    Note over J,M: el jugador cierra y vuelve a abrir el juego
+    J->>M: pulsa «Continuar»
+    M->>G: cargar()
+    G->>F: FileAccess.file_exists(RUTA_GUARDADO)
+    alt no existe o está dañado
+        G-->>M: false (se queda en el menú, sin errores)
+    else JSON válido
+        G->>F: get_as_text()
+        G->>G: JSON.parse_string() → restaura dia, minutos, amistad, flags…
+        G-->>M: true
+        M->>G: ir_a("res://escenas/casa.tscn")
+    end

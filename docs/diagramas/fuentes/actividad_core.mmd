@@ -1,0 +1,24 @@
+flowchart TD
+    A([Inicio del día 6:00]) --> B{¿Se bañó, desayunó y se vistió?}
+    B -- no --> C[Consecuencias: olor, hambre, pijama]
+    B -- sí --> D[Viajar al hospital]
+    C --> D
+    D --> E{¿Llegó antes de 7:30?}
+    E -- no --> F[Retraso: −reputación]
+    E -- sí --> G[Racha de puntualidad]
+    F --> H[Turno: atender pacientes]
+    G --> H
+    H --> I{¿Hay paciente en espera?}
+    I -- sí --> J[Camilla → examen → diagnóstico → insumo / minijuego]
+    J --> K[+reputación / +estrés]
+    K --> I
+    I -- no --> L[Hablar, comer, eventos, cinemáticas]
+    L --> M{¿Son las 7:30 PM?}
+    M -- no --> I
+    M -- sí --> N{¿Guardia nocturna?}
+    N -- sí --> O[Horas extra hasta 11 PM] --> P
+    N -- no --> P[Volver a casa: cenar, estudiar, dormir y guardar]
+    P --> Q{¿Cumple requisitos de rango?}
+    Q -- sí --> R[Tablón → ceremonia → ¡Ascendiste!]
+    Q -- no --> A
+    R --> A

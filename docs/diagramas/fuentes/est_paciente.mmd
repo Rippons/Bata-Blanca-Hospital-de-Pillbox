@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> EnCamino: llega según la agenda
+    EnCamino --> Espera: llega a su puesto [triaje de Lucía]
+    Espera --> Transferido: estabilidad ≤ 0 / −5 reputación
+    Espera --> Diagnosticar: Walter lo pasa a la camilla
+    Diagnosticar --> Diagnosticar: herramienta equivocada
+    Diagnosticar --> Tratar: herramienta correcta + diagnóstico correcto
+    Tratar --> Minijuego: sutura o RCP [según diagnóstico]
+    Minijuego --> Alta: calidad evaluada
+    Tratar --> Alta: insumo correcto
+    Tratar --> Tratar: insumo equivocado / −estabilidad
+    Diagnosticar --> Derivado: derivar
+    Alta --> [*]
+    Transferido --> [*]
+    Derivado --> [*]
