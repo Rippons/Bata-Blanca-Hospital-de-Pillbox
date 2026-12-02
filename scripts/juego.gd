@@ -786,13 +786,17 @@ func cargar() -> bool:
 
 # --- Música y sonidos -------------------------------------------------------------
 func _crear_audio() -> void:
+	Menus.asegurar_buses()
 	_musica = AudioStreamPlayer.new()
 	_musica.volume_db = -9.0
+	_musica.bus = "Musica"
 	add_child(_musica)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
 		add_child(p)
 		_sfx.append(p)
+	Menus.cargar_ajustes()
 
 
 func _stream(nombre: String) -> AudioStream:
@@ -893,7 +897,7 @@ func _crear_acciones() -> void:
 		"arriba": [KEY_W, KEY_UP], "abajo": [KEY_S, KEY_DOWN],
 		"izquierda": [KEY_A, KEY_LEFT], "derecha": [KEY_D, KEY_RIGHT],
 		"interactuar": [KEY_E, KEY_SPACE], "acelerar": [KEY_TAB], "celular": [KEY_C],
-		"correr": [KEY_SHIFT],
+		"correr": [KEY_SHIFT], "pausa": [KEY_ESCAPE, KEY_P],
 	}
 	for accion in mapa:
 		if not InputMap.has_action(accion):

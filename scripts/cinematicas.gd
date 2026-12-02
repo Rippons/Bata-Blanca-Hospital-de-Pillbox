@@ -25,8 +25,6 @@ var _pos_antes := Vector2.ZERO
 var _lluvia: CanvasLayer
 var momento := ""              # escena clave en curso (las pruebas toman la captura aquí)
 
-const GRUPO := ["Oscar Andrés Arciniegas Bustos", "Wilson Alejandro Saavedra Arenales",
-	"Hugo Orielso Cañas Lozano", "Elkin Sebastian Perez Marquez"]
 
 
 func _init(hospital) -> void:
@@ -664,60 +662,12 @@ func _linea_wilder() -> String:
 	return "¿Director? ¿Eso significa que ya no me va a delatar? …¿No? Bueno, mañana sí trabajo."
 
 
-## Créditos finales con el grupo de trabajo.
+## Créditos finales con el grupo de trabajo (la misma pantalla del menú principal).
 func creditos() -> void:
-	var capa := CanvasLayer.new()
-	capa.layer = 30
-	h.add_child(capa)
-	var fondo := ColorRect.new()
-	fondo.color = Color(0.02, 0.04, 0.08, 0.0)
-	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	capa.add_child(fondo)
-	var caja := VBoxContainer.new()
-	caja.position = Vector2(40, 280)
-	caja.custom_minimum_size = Vector2(400, 0)
-	caja.add_theme_constant_override("separation", 6)
-	capa.add_child(caja)
-	var lineas: Array = [
-		["BATA BLANCA", 22, Color.WHITE], ["Hospital de Pillbox", 10, Color("9fe6ff")], ["", 6, Color.WHITE],
-		["Walter Pinkman, Director", 9, Color("ffd166")], ["", 6, Color.WHITE],
-		["Un juego de", 8, Color("9fb3c8")]]
-	for n in GRUPO:
-		lineas.append([n, 9, Color.WHITE])
-	lineas += [["", 6, Color.WHITE], ["Multimedia y Videojuegos · FESC", 8, Color("9fb3c8")], ["", 6, Color.WHITE],
-		["Personajes", 8, Color("9fb3c8")],
-		["Erina · Lucía · Dr. Salgado · Dr. Maximiliano Brown · Cristian Daniel", 7, Color.WHITE],
-		["Diego Quiroz · Jinu Blake · Sheyla Escobedo · Doña Luz", 7, Color.WHITE],
-		["Dr. Zacarías Flores · Dakota · Dr. Wilder Noctis · Paul Catelli", 7, Color.WHITE],
-		["Gianna · Dr. Bruno Vance (el rival)", 7, Color.WHITE],
-		["Alejandro Reyes · John McClane · Jaiden Mendoza · Rhea Pawlak · Capitán Marcos Rojas", 7, Color.WHITE],
-		["", 6, Color.WHITE], ["Arte: MetroCity de JIK-A-4, con ediciones del equipo", 7, Color("9fb3c8")],
-		["Música y sonidos: originales del equipo", 7, Color("9fb3c8")], ["Hecho con Godot 4.5", 7, Color("9fb3c8")],
-		["", 10, Color.WHITE], ["¡Gracias por jugar!", 12, Color("ffd166")]]
-	for l in lineas:
-		var lab := Label.new()
-		lab.text = l[0]
-		lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lab.custom_minimum_size = Vector2(400, 0)
-		lab.add_theme_font_size_override("font_size", l[1])
-		lab.add_theme_color_override("font_color", l[2])
-		caja.add_child(lab)
-	var tw: Tween = h.create_tween()
-	tw.tween_property(fondo, "color:a", 0.92, 1.0)
-	await tw.finished
-	await h.get_tree().process_frame
-	var dur := 1.0 if Juego.auto_dialogo else 16.0
-	var tw2: Tween = h.create_tween()
-	tw2.tween_property(caja, "position:y", 135.0 - caja.size.y, dur)
-	await tw2.finished
-	await _momento("creditos")
-	await _pausa(0.5 if Juego.auto_dialogo else 2.0)
-	var tw3: Tween = h.create_tween()
-	tw3.tween_property(fondo, "color:a", 0.0, 0.8)
-	tw3.parallel().tween_property(caja, "modulate:a", 0.0, 0.8)
-	await tw3.finished
-	capa.queue_free()
+	var c := Menus.Creditos.new()
+	c.final = true
+	h.add_child(c)
+	await c.cerrada
 
 
 # --- Gianna llega a la cafetería -------------------------------------------------------

@@ -22,6 +22,7 @@ El Dr. **Walter Pinkman** empieza como interno en el Hospital de Pillbox. Cada d
 |---|---|
 | WASD / flechas | Moverse |
 | Shift (mantener) | Correr (necesitas los zapatos deportivos de la tienda; gasta más energía) |
+| Esc o P | Menú de pausa |
 | E o Espacio | Interactuar con lo que está cerca |
 | 1-9 o clic | Elegir opción en los menús · Esc cancela |
 | C | Abrir el celular (mensajes, tienda, banco) |
@@ -128,6 +129,16 @@ El Dr. **Walter Pinkman** empieza como interno en el Hospital de Pillbox. Cada d
 - Celular (tecla C): mensajes de mamá, Lucía, Wilder, Diego y otros (algunos con respuesta), tienda y banco.
 - Sábado y domingo no hay turno: mercado, parque o visitar a mamá.
 
+## Menús, pausa, opciones, derrota y mejores turnos
+- **Menú principal:** Nueva partida, Continuar, Mejores turnos, Opciones, Créditos y Salir.
+- **Pausa (Esc o P):** detiene el juego y el reloj. Continuar, Reiniciar el día (vuelve a la última partida guardada al dormir), Opciones y Volver al menú principal.
+- **Opciones:** volumen General, Música y Efectos. Cada control mueve su bus de audio (`Master`, `Musica`, `SFX`, definidos en `default_bus_layout.tres`) convirtiendo el valor lineal a decibelios con `linear_to_db()`; en 0 el bus se silencia. Los volúmenes se guardan en `user://ajustes.cfg`.
+- **Derrota:** cada error clínico del día cuenta (diagnóstico equivocado, insumo equivocado, paciente transferido o minijuego fallido). Al llegar a **7 errores en un día**:
+  - con **reputación menor a 50**, el Dr. Salgado **despide** a Walter: pantalla «DESPEDIDO» con Reintentar el día, Ver mejores turnos y Volver al menú;
+  - con reputación de 50 o más, recibe **una amonestación** (−10 de reputación); si después la reputación queda por debajo de 50 y vuelve a equivocarse ese día, lo despiden.
+  - Lucía avisa al quinto error y la lista de tareas muestra «Errores hoy: N de 7».
+- **Mejores turnos:** al terminar cada turno (o al ser despedido) se calcula su puntaje: 10 × atendidos + 5 × reputación ganada + 5 × pacientes de la guardia nocturna − 10 × transferidos − 3 × errores. Los 10 mejores se guardan en `user://puntuaciones.json`; un archivo dañado se ignora sin errores.
+
 ## Correr, bebidas energéticas y ascensos
 - **Correr (movimiento especial):** con los **zapatos deportivos** ($180 en la tienda del celular), mantener **Shift** hace que Walter corra 1,6 veces más rápido, con nubes de polvo en los pies. Correr gasta 0,15 de energía extra por minuto de juego (2,5 veces lo normal) y no se puede con menos de 5 % de energía.
 - **Bebidas energéticas:** máximo **3 por día** en la máquina de la cafetería (+15 % de energía y más velocidad por 1 minuto).
@@ -171,6 +182,7 @@ scripts/   juego.gd (autoload «Juego»: reloj, necesidades, dinero, amistad, gu
            casos.gd (casos clínicos, herramientas e insumos)
            eventos.gd (sucesos del día) · cinematicas.gd (cinemáticas, ceremonia y final con créditos)
            minijuegos.gd (pulso, sutura y RCP) · rival.gd (el Dr. Bruno Vance)
+           menus.gd (pausa, opciones, créditos, mejores turnos, derrota, ajustes de audio)
            sala.gd (base de casa y hospital) · casa.gd · hospital.gd
            walter.gd · npc.gd (NPC que caminan y hablan) · personaje.gd (sprites MetroCity por capas) · hud.gd · interactuable.gd · fondo.gd · menu.gd
 pruebas/   prueba.tscn + corredor.gd (juega un día y medio automáticamente)

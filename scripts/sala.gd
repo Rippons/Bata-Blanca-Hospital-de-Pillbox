@@ -181,9 +181,25 @@ func muros_borde(alto_pared: float, tam := Vector2(480, 270)) -> void:
 
 # --- Celular (tecla C) ---------------------------------------------------------------
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pausa") and puede_pausar():
+		get_viewport().set_input_as_handled()
+		pausar()
+		return
 	if event.is_action_pressed("celular") and not hud.ocupado() and not Juego.pausado and not walter.bloqueado:
 		get_viewport().set_input_as_handled()
 		celular()
+
+
+## Se puede pausar cuando no hay diálogos, menús, celular ni una acción en curso.
+func puede_pausar() -> bool:
+	return not hud.ocupado() and not walter.bloqueado and not Juego.pausado and not get_tree().paused
+
+
+## Menú de pausa (Esc o P).
+func pausar() -> String:
+	var m := Menus.Pausa.new()
+	add_child(m)
+	return await m.cerrada
 
 
 ## Abre el celular en pantalla. En las pruebas automáticas usa los menús de texto.

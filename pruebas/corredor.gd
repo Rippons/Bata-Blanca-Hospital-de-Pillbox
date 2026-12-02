@@ -45,6 +45,19 @@ func caso_de(diagnostico: String) -> Dictionary:
 	return {}
 
 
+## Toma una captura cuando aparece en pantalla un nodo con ese nombre (menús, pausa, derrota…).
+func vigilar_nodo(nombre: String, archivo: String) -> void:
+	var t := 0.0
+	while t < 30.0:
+		var n := get_tree().root.find_child(nombre, true, false)
+		if n != null:
+			await esperar(0.4)
+			await captura(archivo)
+			return
+		await esperar(0.05)
+		t += 0.05
+
+
 func captura(nombre: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
@@ -1070,6 +1083,102 @@ func _ready() -> void:
 	Juego.respuestas_auto = ["Tocar (30 min)"]
 	await casa_v2.interactuar("guitarra")
 	ok(Juego.estres == 38.0, "tocar guitarra en casa baja el estrés")
+
+	print("== Audio por buses y opciones")
+	ok(AudioServer.get_bus_index("Musica") > 0 and AudioServer.get_bus_index("SFX") > 0, "existen los buses Master, Musica y SFX")
+	ok(Juego._musica.bus == "Musica" and Juego._sfx[0].bus == "SFX", "la música va al bus Musica y los efectos al bus SFX")
+	Menus.poner_volumen("Musica", 0.5)
+	ok(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Musica")) - linear_to_db(0.5)) < 0.01, "el control lineal se convierte a decibelios con linear_to_db (0,5 → −6 dB)")
+	Menus.poner_volumen("SFX", 0.0)
+	ok(AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "volumen en 0 silencia el bus")
+	Menus.poner_volumen("SFX", 0.3)
+	Menus.guardar_ajustes()
+	Menus.poner_volumen("SFX", 1.0)
+	Menus.cargar_ajustes()
+	ok(absf(Menus.volumen("SFX") - 0.3) < 0.01, "los volúmenes se guardan en user://ajustes.cfg y se cargan")
+	Menus.poner_volumen("SFX", 1.0)
+	Menus.poner_volumen("Musica", 1.0)
+	Menus.guardar_ajustes()
+
+	print("== Menú de pausa")
+	var casa_p = get_tree().current_scene
+	casa_p.walter.bloqueado = false
+	Juego.pausado = false
+	ok(casa_p.puede_pausar(), "se puede pausar en casa")
+	vigilar_nodo("Pausa", "v3_pausa")
+	var min_p: float = Juego.minutos
+	Juego.respuestas_auto = ["pausa:continuar"]
+	var r_p: String = await casa_p.pausar()
+	ok(r_p == "continuar" and not get_tree().paused and absf(Juego.minutos - min_p) < 0.5, "la pausa detiene el juego y «Continuar» lo reanuda")
+	Juego.respuestas_auto = ["pausa:reiniciar"]
+	casa_p.pausar()
+	await esperar(3.0)
+	ok(get_tree().current_scene.scene_file_path.ends_with("casa.tscn") and not get_tree().paused, "«Reiniciar el día» vuelve a la última partida guardada")
+
+	print("== Tabla de puntuaciones")
+	var f_p := FileAccess.open(Menus.RUTA_PUNTUACIONES, FileAccess.WRITE)
+	f_p.store_string("[{esto no es json")
+	f_p = null
+	ok(Menus.puntuaciones().is_empty(), "un archivo de puntuaciones dañado se ignora sin errores")
+	for k in 12:
+		Menus.registrar_puntaje({"puntos": 100 + k * 10, "atendidos": k, "dia": 1, "rango": "Interno"})
+	var tabla_p := Menus.puntuaciones()
+	ok(tabla_p.size() == 10 and int(tabla_p[0]["puntos"]) == 210 and int(tabla_p[9]["puntos"]) == 120, "la tabla guarda solo los 10 mejores, ordenados")
+	ok(Menus.registrar_puntaje({"puntos": 50, "atendidos": 1, "dia": 1, "rango": "Interno"}) == 0, "un puntaje menor al décimo no entra")
+	ok(Menus.puntaje_turno(8, 20, 0, 1, 2) == 164, "puntaje: 10×8 + 5×20 − 10×1 − 3×2 = 164")
+
+	print("== Menú principal: opciones, créditos y mejores turnos")
+	await Juego.ir_a("res://escenas/menu.tscn")
+	await esperar(1.0)
+	var menu = get_tree().current_scene
+	var botones_m: Array = menu._botones.get_children().filter(func(b): return b is Button)
+	var textos: Array = botones_m.map(func(b): return b.text)
+	ok(textos == ["Nueva partida", "Continuar", "Mejores turnos", "Opciones", "Créditos", "Salir"], "el menú tiene Nueva partida, Continuar, Mejores turnos, Opciones, Créditos y Salir")
+	await captura("v3_menu_principal")
+	for par in [["Opciones", "v3_opciones"], ["Mejores turnos", "v3_puntuaciones"], ["Créditos", "v3_creditos_menu"]]:
+		var nodo: String = "Puntuaciones" if par[0] == "Mejores turnos" else ("Creditos" if par[0] == "Créditos" else par[0])
+		vigilar_nodo(nodo, par[1])
+		var b: Button = botones_m[textos.find(par[0])]
+		b.pressed.emit()
+		await esperar(0.2)
+		var abierta = menu.find_child(nodo, false, false)
+		var se_abrio: bool = abierta != null
+		var t_m := 0.0
+		while is_instance_valid(abierta) and t_m < 12.0:
+			await esperar(0.1)
+			t_m += 0.1
+		ok(se_abrio and not is_instance_valid(abierta), "«%s» se abre desde el menú y se cierra" % par[0])
+
+	print("== Derrota: despedido por errores")
+	Juego.nueva_partida()
+	Juego.dia = 3
+	Juego.minutos = 9 * 60
+	Juego.fue_al_hospital = true
+	Juego.ropa = "uniforme"
+	Juego.eventos_aleatorios = false
+	await Juego.ir_a("res://escenas/hospital.tscn", "")
+	await esperar(1.5)
+	var h5 = get_tree().current_scene
+	h5.atendidos = 30
+	h5._rep_inicio = Juego.reputacion
+	var puesto_t: int = h5._registrar_puntaje()
+	ok(puesto_t == 1 and Menus.puntuaciones().any(func(e): return int(e["puntos"]) == 300), "al terminar un turno su puntaje entra a la tabla (30 atendidos = 300 puntos, puesto 1)")
+	h5.atendidos = 0
+	Juego.reputacion = 80
+	for k in 7:
+		h5._registrar_error("prueba")
+	await esperar(0.5)
+	ok(h5._amonestado and Juego.reputacion == 70 and not h5.despedido, "con reputación de 50 o más, 7 errores dan una amonestación (−10)")
+	Juego.reputacion = 30
+	vigilar_nodo("Derrota", "v3_derrota")
+	Juego.respuestas_auto = ["derrota:menu"]
+	h5._registrar_error("prueba")
+	var t_d := 0.0
+	while not get_tree().current_scene.scene_file_path.ends_with("menu.tscn") and t_d < 20.0:
+		await esperar(0.2)
+		t_d += 0.2
+	ok(h5 == null or not is_instance_valid(h5) or h5.despedido, "con reputación menor a 50, el siguiente error despide a Walter")
+	ok(get_tree().current_scene.scene_file_path.ends_with("menu.tscn") and not get_tree().paused, "la pantalla de derrota lleva al menú principal")
 
 	print("RESULTADO: %d fallo(s)" % fallos)
 	get_tree().quit(1 if fallos > 0 else 0)

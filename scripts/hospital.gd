@@ -182,6 +182,13 @@ var recepcionista := "Erina"     # Brenda la reemplaza cuando Erina está de vac
 var guardia_nocturna := false     # Walter se quedó a las horas extra
 var _pregunto_extra := false
 var nocturnos := 0                # pacientes atendidos en la guardia nocturna
+# Derrota: 7 errores en un día con reputación menor a 50 = despedido
+const ERRORES_DESPIDO := 7
+const REP_MINIMA := 50
+var errores_hoy := 0
+var _amonestado := false
+var _despido_pendiente := false
+var despedido := false
 const LUZ_NOCHE := Color(0.7, 0.74, 0.95)
 
 # Escena de la ambulancia (ESC-02): Cristian Daniel trae a Andrés
@@ -974,6 +981,7 @@ func _deterioro(dm: float) -> void:
 			_quitar_npc(e["npc"])
 			transferidos += 1
 			Juego.sumar_estres(5)
+			_registrar_error("paciente transferido")
 			Juego.sumar_reputacion(-5)
 			hud.mostrar("Lucía: «%s empeoró en la sala de espera; lo tomó el doctor de turno». (−5 reputación)" % e["nombre"], 4.0)
 	for i in 3:
@@ -989,6 +997,7 @@ func _deterioro(dm: float) -> void:
 		if p.estabilidad <= 0.0:
 			transferidos += 1
 			Juego.sumar_estres(5)
+			_registrar_error("paciente transferido")
 			Juego.sumar_reputacion(-5)
 			hud.mostrar("Lucía: «%s empeoró; lo está tomando el doctor de turno». (−5 reputación)" % p.nombre, 4.0)
 			_liberar(i)
@@ -1023,6 +1032,8 @@ func _actualizar_lista() -> void:
 	if tareas.is_empty():
 		tareas.append(["Esperar pacientes", false])
 	tareas.append(["Guardia nocturna hasta 11:00 PM" if guardia_nocturna else "Turno hasta 7:30 PM", false])
+	if errores_hoy > 0:
+		tareas.append(["¡Errores hoy: %d de %d!" % [errores_hoy, ERRORES_DESPIDO] if errores_hoy >= ERRORES_DESPIDO - 2 else "Errores hoy: %d de %d" % [errores_hoy, ERRORES_DESPIDO], false])
 	hud.poner_lista("%s · guardia" % SALAS[sala_actual]["nombre"], tareas)
 
 
@@ -1154,6 +1165,7 @@ func _camilla(i: int) -> void:
 			p.fallos += 1
 			p.estabilidad = maxf(p.estabilidad - 10.0, 1.0)
 			Juego.sumar_estres(2)
+			_registrar_error("diagnóstico equivocado")
 			Juego.sonido("error", 1.0, -8.0)
 			hud.mostrar("Eso no encaja con los signos. %s empeoró un poco. Revisa otra vez." % p.nombre)
 			_orientar_fallo(p)
@@ -1179,6 +1191,7 @@ func _camilla(i: int) -> void:
 			elif calidad < 0.6:
 				premio = 0
 				Juego.sumar_estres(5)
+				_registrar_error("minijuego fallido")
 				var linea := "La sutura quedó torcida. Yo la rehago, Pinkman." if mini == "sutura" else "Déjeme a mí, Pinkman. ¡Uno, dos, tres…!"
 				await hud.dialogo("Dr. Maximiliano Brown", [linea, "Practique más. Para eso está el maniquí del vestidor."], -1.0, false)
 		Juego.sumar_reputacion(premio)
@@ -1199,12 +1212,60 @@ func _camilla(i: int) -> void:
 	else:
 		Juego.sonido("error", 1.0, -8.0)
 		Juego.sumar_estres(2)
+		_registrar_error("insumo equivocado")
 		var quien: String = ["Lucía", "Dr. Maximiliano Brown"].pick_random()
 		hud.mostrar("%s: «Eso no era. Para %s se usa %s. Vuelva al botiquín»." % [quien, p.caso["diagnostico"].to_lower(), p.caso["insumo"].to_lower()], 4.5)
 		hud.mostrar("%s no sirve para %s. Se desperdició el insumo." % [Juego.insumo_cargado, p.caso["diagnostico"].to_lower()])
 		if Juego.insumo_cargado == "Epinefrina" and ambulancia_estado == "activa":
 			_epinefrina_perdida()
 		Juego.insumo_cargado = ""
+
+
+# --- Derrota: despido por errores -------------------------------------------------------
+## Cuenta un error clínico del día. Con 7 errores y reputación menor a 50, Walter es despedido;
+## con reputación de 50 o más recibe una sola amonestación por día (−10 de reputación).
+func _registrar_error(motivo: String) -> void:
+	errores_hoy += 1
+	if despedido or _despido_pendiente:
+		return
+	if errores_hoy >= ERRORES_DESPIDO:
+		if Juego.reputacion < REP_MINIMA:
+			_despido_pendiente = true
+		elif not _amonestado:
+			_amonestado = true
+			Juego.sumar_reputacion(-10)
+			Juego.sonido("altavoz", 0.9, -6.0)
+			hud.mostrar("Dr. Salgado: «%d errores hoy, Pinkman (el último: %s). Si su reputación baja de %d y vuelve a equivocarse, queda despedido». (−10 reputación)" % [errores_hoy, motivo, REP_MINIMA], 6.0)
+	elif errores_hoy == ERRORES_DESPIDO - 2:
+		hud.mostrar("Lucía: «Doctor, ya van %d errores hoy. Con %d, y la reputación por debajo de %d, Salgado lo despide»." % [errores_hoy, ERRORES_DESPIDO, REP_MINIMA], 5.0)
+
+
+## Salgado despide a Walter: pantalla de derrota (reintentar el día o volver al menú).
+func _despedir() -> void:
+	despedido = true
+	_despido_pendiente = false
+	cinematica_activa = true
+	walter.bloqueado = true
+	Juego.sonido("error", 0.7, -2.0)
+	Juego.musica("")
+	await hud.dialogo("Dr. Salgado", ["Pinkman. Venga a mi oficina. Ahora.",
+		"%d errores en un solo día y una reputación de %d. No puedo arriesgar a mis pacientes." % [errores_hoy, Juego.reputacion],
+		"Está despedido. Deje su carné en recepción."])
+	var puesto := _registrar_puntaje()
+	var pantalla := Menus.Derrota.new()
+	pantalla.resumen = "Día %d · %s · Reputación %d\nErrores hoy: %d · Atendidos: %d · Transferidos: %d" % [
+		Juego.dia, Juego.rango, Juego.reputacion, errores_hoy, atendidos, transferidos]
+	if puesto > 0:
+		pantalla.resumen += "\nEl turno entró en los mejores turnos (puesto %d)." % puesto
+	add_child(pantalla)
+	await pantalla.cerrada
+
+
+## Guarda el puntaje del turno en la tabla de mejores turnos. Devuelve el puesto (0 si no entra).
+func _registrar_puntaje() -> int:
+	var puntos := Menus.puntaje_turno(atendidos, Juego.reputacion - _rep_inicio, nocturnos, transferidos, errores_hoy)
+	return Menus.registrar_puntaje({"puntos": puntos, "atendidos": atendidos, "dia": Juego.dia, "rango": Juego.rango,
+		"fecha": Time.get_date_string_from_system()})
 
 
 ## Minijuego que pide el tratamiento: suturar heridas profundas y reanimar infartos.
@@ -1305,7 +1366,7 @@ func _energetica() -> void:
 	if tomadas >= Juego.ENERGETICAS_POR_DIA:
 		hud.mostrar("Ya tomaste %d bebidas energéticas hoy. Más no es bueno para el corazón." % tomadas, 3.5)
 		return
-	var r: int = await hud.elegir("Bebida energética", "+15 % de energía y, durante 1 minuto, caminas más rápido. Te quedan %d de %d hoy." % [Juego.ENERGETICAS_POR_DIA - tomadas, Juego.ENERGETICAS_POR_DIA],
+	var r: int = await hud.elegir("Bebida energética", "+15 %% de energía y, durante 1 minuto, caminas más rápido. Te quedan %d de %d hoy." % [Juego.ENERGETICAS_POR_DIA - tomadas, Juego.ENERGETICAS_POR_DIA],
 		["Tomar una (2 min)", "Cancelar"])
 	if r != 0:
 		return
@@ -1547,6 +1608,8 @@ func _eventos() -> void:
 		_vigilar_ambulancia()
 	eventos.revisar()
 	rival.revisar()
+	if _despido_pendiente and not despedido and not hud.ocupado() and not cinematica_activa:
+		_despedir()
 	if Juego.estres >= Juego.ESTRES_MAXIMO and not cinematica_activa and Juego.una_vez_hoy("aviso_estres"):
 		hud.mostrar("Lucía: «Doctor, está pálido y le tiemblan las manos. Tómese un respiro: almuerce o hable con alguien». (Estrés muy alto)", 5.0)
 	if evento_pico > 0.0 and m >= evento_pico:
@@ -2814,6 +2877,9 @@ func _terminar_turno() -> void:
 		resumen = "Fin de la guardia nocturna · Atendiste %d (%d de noche) · Horas extra +$%d · Reputación %+d" % [atendidos, nocturnos, pago, delta_rep]
 	if Juego.estres >= Juego.ESTRES_ALTO:
 		resumen += "\nEstás muy estresado: descansa, toca guitarra o sal el fin de semana."
+	var puesto := _registrar_puntaje()
+	if puesto > 0:
+		resumen += "\n¡Turno en la tabla de mejores turnos! Puesto %d." % puesto
 	if pendientes > 0:
 		resumen += "\n%d paciente(s) quedan con el turno de la noche." % pendientes
 	Juego.pasar_tiempo(Juego.MINUTOS_VIAJE)

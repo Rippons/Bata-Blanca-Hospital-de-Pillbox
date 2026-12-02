@@ -4,6 +4,7 @@ extends Control
 var _walter: Personaje
 var _t := 0.0
 var _titulo: Label
+var _botones: VBoxContainer
 
 
 func _ready() -> void:
@@ -46,7 +47,7 @@ func _ready() -> void:
 	# Menú en el jardín izquierdo
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", _caja(Color(0.96, 0.98, 1.0, 0.94), Color("2f6ea3"), 2, 6))
-	panel.position = Vector2(14, 112)
+	panel.position = Vector2(14, 84)
 	panel.custom_minimum_size = Vector2(124, 0)
 	add_child(panel)
 	var v := VBoxContainer.new()
@@ -59,7 +60,11 @@ func _ready() -> void:
 	var continuar := _boton("Continuar", _continuar)
 	continuar.disabled = not Juego.hay_partida_guardada()
 	v.add_child(continuar)
+	v.add_child(_boton("Mejores turnos", func(): await _abrir(Menus.Puntuaciones.new())))
+	v.add_child(_boton("Opciones", func(): await _abrir(Menus.Opciones.new())))
+	v.add_child(_boton("Créditos", func(): await _abrir(Menus.Creditos.new())))
 	v.add_child(_boton("Salir", func(): get_tree().quit()))
+	_botones = v
 
 	# Créditos y controles sobre la calle
 	var franja := ColorRect.new()
@@ -68,11 +73,21 @@ func _ready() -> void:
 	franja.size = Vector2(480, 12)
 	franja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(franja)
-	var ayuda := _texto("WASD / flechas: moverse · Shift: correr · E: interactuar · C: celular · 1-9: elegir", 7, Color(1, 1, 1, 0.8), Color(0, 0, 0, 0), 0)
+	var ayuda := _texto("WASD/flechas: moverse · Shift: correr · E: interactuar · C: celular · Esc: pausa · 1-9: elegir", 7, Color(1, 1, 1, 0.8), Color(0, 0, 0, 0), 0)
 	ayuda.position = Vector2(0, 258)
 	ayuda.custom_minimum_size = Vector2(480, 12)
 	add_child(ayuda)
 	(continuar if not continuar.disabled else nueva).grab_focus()
+
+
+## Abre una pantalla del menú (opciones, créditos o puntuaciones) y devuelve el foco al cerrarla.
+func _abrir(pantalla: CanvasLayer) -> void:
+	add_child(pantalla)
+	await pantalla.cerrada
+	for b in _botones.get_children():
+		if b is Button and not b.disabled:
+			b.grab_focus()
+			break
 
 
 func _process(delta: float) -> void:
