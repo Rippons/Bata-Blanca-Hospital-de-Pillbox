@@ -9,6 +9,7 @@ var camara: Camera2D
 var detector: Area2D
 var objetivo: Interactuable
 var bloqueado := false
+var charcos := 0               # charcos que está pisando (Area2D de Charco)
 var _polvo_t := 0.0
 
 
@@ -54,7 +55,12 @@ func _physics_process(delta: float) -> void:
 	if not bloqueado and not Juego.pausado:
 		dir = Input.get_vector("izquierda", "derecha", "arriba", "abajo")
 	Juego.corriendo = dir != Vector2.ZERO and Input.is_action_pressed("correr") and Juego.puede_correr()
-	velocity = dir * Juego.velocidad_walter()
+	var deseada := dir * Juego.velocidad_walter()
+	if en_charco():
+		# sobre el agua hay poca fricción: la velocidad cambia de a poco y Walter se desliza
+		velocity = velocity.move_toward(deseada, Charco.FRICCION * delta)
+	else:
+		velocity = deseada
 	move_and_slide()
 	if dir != Vector2.ZERO:
 		figura.mirando = dir
@@ -109,6 +115,14 @@ func _buscar_objetivo() -> void:
 	if mejor != objetivo:
 		objetivo = mejor
 		objetivo_cambiado.emit(objetivo)
+
+
+func en_charco() -> bool:
+	return charcos > 0
+
+
+func pisar_charco(cambio: int) -> void:
+	charcos = maxi(charcos + cambio, 0)
 
 
 ## La cámara no sale del rectángulo de la sala actual.
