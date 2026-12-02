@@ -200,6 +200,15 @@ Las salas se construyen por código en `construir()` (muebles, zonas interactuab
 
 `pruebas/prueba.tscn` juega solo: la mañana, un paciente atendido y otro transferido, la noche, dormir con alarma, un día 2 tarde y sucio, y la carga de partida. Para correrla, abre la escena en Godot y pulsa **F6**; los resultados salen en la consola (`OK` / `FALLA`).
 
+## Pruebas unitarias (GUT)
+`addons/gut/` trae **GUT 9.5.0** (Godot Unit Test, licencia MIT) y `test/unit/` tiene 31 pruebas unitarias de `Juego`, `Menus` y `Casos` (rangos, reputación, amistad, velocidad, sueldo, guardado, partida dañada, puntaje, tabla de puntuaciones, volúmenes y casos clínicos). Respaldan y restauran los archivos de `user://` para no borrar la partida de quien las corre.
+
+```
+godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json
+```
+
+En el editor también se pueden correr desde el panel **GUT** (el plugin queda activado). Los presets de exportación excluyen `test/` y `addons/gut/`.
+
 ## Pendiente para la versión 2
 
 - Decisiones del Director y finales alternativos.
