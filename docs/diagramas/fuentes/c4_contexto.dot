@@ -1,0 +1,7 @@
+digraph C4ctx { rankdir=LR; node [fontname="Helvetica", fontsize=10];
+jugador [shape=box, style="rounded,filled", fillcolor="#08427b", fontcolor=white, label="Jugador\n[Persona]\nControla a Walter con\nteclado y ratón"];
+juego [shape=box, style="rounded,filled", fillcolor="#1168bd", fontcolor=white, label="Bata Blanca\n[Sistema de software]\nJuego 2D de simulación\nhecho en Godot 4.5"];
+so [shape=box, style="rounded,filled", fillcolor="#999999", fontcolor=white, label="Sistema operativo\n[Sistema externo]\nWindows / Linux:\nventana, audio, archivos"];
+gh [shape=box, style="rounded,filled", fillcolor="#999999", fontcolor=white, label="GitHub Releases\n[Sistema externo]\nDistribuye el build"];
+jugador -> juego [label="juega"]; juego -> so [label="usa user://, audio y ventana"]; jugador -> gh [label="descarga el build"];
+}

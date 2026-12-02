@@ -1,0 +1,6 @@
+graph Salas { layout=neato; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", fontname="Helvetica", fontsize=9];
+rec [label="Recepción\nErina, Reyes", pos="0,0!"]; pas [label="Pasillo\npuertas 1-6, tablón,\nascensor, tablero", pos="3,0!", fillcolor="#dbe8f5"];
+urg [label="1 · Urgencias\ncamillas, sala de espera,\nbotiquín, Lucía", pos="1.2,-1.6!", fillcolor="#ffe0e0"]; ves [label="2 · Vestidor\nmaniquí, Zacarías", pos="3,-1.6!"]; caf [label="3 · Cafetería\nDoña Luz, Gianna", pos="4.8,-1.6!"];
+dir [label="4 · Dirección\nDr. Salgado", pos="1.6,1.5!"]; con [label="5 · Consultorio\n(Residente+)", pos="4.4,1.5!"]; ent [label="Entrada de ambulancias\n(exterior)", pos="-1.8,-1.6!"]; calle [label="Calle → casa", pos="-1.8,0!", fillcolor="#e6f5e6"];
+rec -- pas; pas -- urg; pas -- ves; pas -- caf; pas -- dir; pas -- con; urg -- ent; rec -- calle;
+}

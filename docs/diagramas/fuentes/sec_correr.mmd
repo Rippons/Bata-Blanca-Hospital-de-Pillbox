@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor J as Jugador
+    participant W as walter.gd
+    participant G as Juego (autoload)
+    J->>W: mantiene Shift + dirección
+    W->>G: puede_correr() (zapatos y energía > 5)
+    G-->>W: true
+    W->>G: corriendo = true
+    W->>G: velocidad_walter() → base × 1,6
+    W->>W: move_and_slide() · _soltar_polvo() cada 0,09 s
+    loop cada cuadro
+        G->>G: avanzar(mins): energía −0,15 × mins extra
+    end
+    J->>W: suelta Shift
+    W->>G: corriendo = false

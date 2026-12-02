@@ -1,0 +1,9 @@
+digraph C4comp { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#85bbf0", fontname="Helvetica", fontsize=9]; edge [fontname="Helvetica", fontsize=8];
+juego [label="Juego\n[Autoload · juego.gd]\nreloj, necesidades, estrés, dinero,\nrangos, guardado JSON, audio, escenas", fillcolor="#1168bd", fontcolor=white];
+menu [label="Menú\n[menu.gd]"]; casa [label="Casa\n[casa.gd : Sala]"]; frente [label="FrenteCasa\n[frente_casa.gd : Sala]"]; hosp [label="Hospital\n[hospital.gd : Sala]\n8 salas, pacientes, triaje"];
+sala [label="Sala\n[sala.gd]\nbase: Walter, HUD, NPC, zonas"]; hud [label="HUD\n[hud.gd : CanvasLayer]\nbarras, diálogos, elecciones"]; cel [label="Celular\n[celular.gd]"];
+walter [label="Walter\n[walter.gd : CharacterBody2D]"]; npc [label="NPC\n[npc.gd : CharacterBody2D]"]; pers [label="Personaje\n[personaje.gd]\nsprites por capas"]; inter [label="Interactuable\n[interactuable.gd : Area2D]"];
+eventos [label="EventosHospital\n[eventos.gd]"]; cin [label="Cinematicas\n[cinematicas.gd]"]; rival [label="RivalVance\n[rival.gd]"]; mini [label="Minijuego\n[minijuegos.gd : CanvasLayer]"]; casos [label="Casos\n[casos.gd]"]; ext [label="Exterior\n[exterior.gd]"]; menus [label="Menus\n[menus.gd]\npausa, opciones, créditos,\nmejores turnos, derrota, ajustes"];
+menu -> juego; menu -> menus; sala -> menus [label="pausa"]; hosp -> menus [label="derrota, puntaje"]; menus -> juego [style=dashed, label="buses y guardado"]; casa -> sala; frente -> sala; hosp -> sala [label="extends"]; sala -> {walter hud inter npc}; sala -> juego [label="tiempo, estado"];
+walter -> pers; npc -> pers; hud -> cel; hosp -> {eventos cin rival mini casos ext}; eventos -> cin; rival -> cin; juego -> hud [style=dashed, label="sonido / música"];
+}

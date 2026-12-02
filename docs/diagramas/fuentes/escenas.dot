@@ -1,0 +1,7 @@
+digraph Escenas { rankdir=LR; node [shape=folder, style=filled, fillcolor="#eef3f8", fontname="Helvetica", fontsize=9]; edge [fontname="Helvetica", fontsize=8];
+menu [label="escenas/menu.tscn\n(menu.gd)"]; casa [label="escenas/casa.tscn\n(casa.gd)"]; frente [label="escenas/frente_casa.tscn\n(frente_casa.gd)"]; hosp [label="escenas/hospital.tscn\n(hospital.gd)"];
+node [shape=box, style="rounded,filled", fillcolor="#fffbe6"];
+w [label="Walter (instancia por código)"]; h [label="HUD + Celular"]; n [label="NPC + Personaje"]; m [label="Minijuego / Celebración\n(CanvasLayer)"];
+menu -> casa [label="change_scene_to_file\n(Juego.ir_a)"]; casa -> frente [label="Juego.ir_a"]; frente -> casa; frente -> hosp [label="Juego.ir_a"]; hosp -> frente [label="Juego.ir_a"];
+{casa frente hosp} -> w [style=dotted, arrowhead=diamond]; {casa frente hosp} -> h [style=dotted, arrowhead=diamond]; hosp -> n [style=dotted, arrowhead=diamond]; hosp -> m [style=dotted, arrowhead=diamond];
+}

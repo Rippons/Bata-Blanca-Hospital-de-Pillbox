@@ -1,0 +1,26 @@
+stateDiagram-v2
+    [*] --> Menu
+    Menu --> Casa: Nueva partida / Continuar
+    Casa --> FrenteCasa: puerta
+    FrenteCasa --> Casa: puerta
+    FrenteCasa --> Hospital: portón (día de semana)
+    FrenteCasa --> FinDeSemana: sábado o domingo
+    FinDeSemana --> FrenteCasa: actividad terminada
+    Hospital --> Pausado: celular / diálogo / minijuego
+    Pausado --> Hospital: cerrar
+    Hospital --> GuardiaNocturna: 7:30 PM [se queda]
+    Hospital --> FrenteCasa: 7:30 PM [se va]
+    GuardiaNocturna --> FrenteCasa: 11:00 PM
+    Hospital --> Ceremonia: ascenso
+    Ceremonia --> Hospital
+    Hospital --> Pausa: Esc / P
+    Casa --> Pausa: Esc / P
+    Pausa --> Hospital: Continuar
+    Pausa --> Casa: Reiniciar el día
+    Pausa --> Menu: Volver al menú
+    Hospital --> Despedido: 7 errores y reputación < 50
+    Despedido --> Casa: Reintentar el día
+    Despedido --> Menu: Volver al menú
+    Hospital --> FinalDirector: evaluación final
+    FinalDirector --> Hospital: créditos · seguir jugando
+    Menu --> [*]: Salir

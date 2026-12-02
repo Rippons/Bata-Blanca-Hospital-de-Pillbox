@@ -1,0 +1,6 @@
+digraph CoreLoop { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", fontname="Helvetica", fontsize=10];
+casa [label="Casa\n(bañarse, desayunar,\nvestirse)"]; viaje [label="Viajar\n(a pie, bici, auto)"]; turno [label="Turno en el hospital\n(triaje, examen,\ndiagnóstico, tratamiento)"];
+recompensa [label="Reputación, dinero,\namistad, estrés"]; noche [label="Noche en casa\n(cenar, estudiar, dormir)"]; ascenso [label="Ascenso de rango\n(tablón + ceremonia)", fillcolor="#ffe9a8"];
+casa -> viaje -> turno -> recompensa -> noche -> casa [label=" día siguiente"];
+recompensa -> ascenso [label=" requisitos cumplidos", style=dashed]; ascenso -> turno [style=dashed];
+}
