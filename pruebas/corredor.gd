@@ -1019,6 +1019,20 @@ func _ready() -> void:
 	await esperar(0.2)
 	ok(not is_instance_valid(ch), "el charco se seca (lo trapean) después de un rato")
 
+	print("== Rendimiento: culling del fondo y NPC fuera de cámara")
+	ok(h4.fondo.trozos() >= 7, "el fondo del hospital se divide en un trozo por sala (%d trozos)" % h4.fondo.trozos())
+	var paseante: NPC = null
+	for nd in h4.npcs.values():
+		if is_instance_valid(nd) and nd.ruta.is_empty() and not nd.quieto and not nd.guion and nd.global_position.y < 900.0:
+			paseante = nd
+			break
+	if paseante:
+		var pos_antes: Vector2 = paseante.global_position
+		await esperar(2.0)
+		ok(not paseante.en_pantalla() and paseante.global_position == pos_antes, "un NPC que pasea en otra sala no se mueve mientras no está en cámara (%s)" % paseante.nombre)
+	else:
+		ok(false, "hay un NPC que pasea en recepción para la prueba")
+
 	print("== Minijuegos clínicos")
 	h4.walter.position = h4.SALAS["urgencias"]["origen"] + Vector2(214, 150)
 	h4._entra_a_espera({"nombre": "Don Corazón", "caso": caso_de("Infarto")})
