@@ -3,6 +3,9 @@ func muestra(seg: float) -> Dictionary:
 	var fps: Array = []
 	var proc: Array = []
 	var fis: Array = []
+	var dc: Array = []
+	var prim: Array = []
+	var objs: Array = []
 	var t := 0.0
 	while t < seg:
 		await get_tree().process_frame
@@ -10,9 +13,13 @@ func muestra(seg: float) -> Dictionary:
 		fps.append(Performance.get_monitor(Performance.TIME_FPS))
 		proc.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 		fis.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+		dc.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		prim.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+		objs.append(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
 	var prom = func(a): return a.reduce(func(x, y): return x + y, 0.0) / a.size()
 	return {"fps_prom": prom.call(fps), "fps_min": fps.min(), "proc_ms": prom.call(proc), "fis_ms": prom.call(fis),
-		"mem_mb": Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		"draw_calls": prom.call(dc), "primitivas": prom.call(prim), "objetos_dibujados": prom.call(objs),
+		"npc_moviendose": get_tree().current_scene.find_children("*", "CharacterBody2D", true, false).filter(func(x): return x is NPC and x.velocity != Vector2.ZERO).size(), "mem_mb": Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
 		"objetos": Performance.get_monitor(Performance.OBJECT_COUNT), "nodos": Performance.get_monitor(Performance.OBJECT_NODE_COUNT)}
 func _ready():
 	await get_tree().process_frame
@@ -42,6 +49,11 @@ func _ready():
 		await get_tree().create_timer(1.0).timeout
 		var r1 = await muestra(10.0)
 		print("E1 corrida %d %s espera=%d" % [corrida + 1, JSON.stringify(r1), h.espera.size()])
+		# Escenario 3: pasillo (la sala más grande) con sus NPC caminando
+		await h.ir_a_sala("pasillo", Vector2(480, 150))
+		await get_tree().create_timer(1.0).timeout
+		var r3 = await muestra(6.0)
+		print("E3 corrida %d %s" % [corrida + 1, JSON.stringify(r3)])
 		# Escenario 2: transición casa -> hospital (cambio de escena con fundido)
 		Juego.minutos = 7 * 60
 		await Juego.ir_a("res://escenas/casa.tscn", "")
