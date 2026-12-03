@@ -22,7 +22,7 @@ def portada():
     p("Diseño Multimedia y Videojuegos", tam=11, alin="c", despues=30)
     t = d.add_paragraph(style="Title"); t.alignment = WD_ALIGN_PARAGRAPH.CENTER; t.add_run("Bata Blanca: Hospital de Pillbox")
     p("Parcial final: juego completo y documentación versionada", italica=True, tam=13, alin="c", despues=4)
-    p("Documento del proyecto · Versión 2.0 · Grupo 3 (4 integrantes)", tam=11, alin="c", despues=24)
+    p("Documento del proyecto · Versión 2.1 · Grupo 3 (4 integrantes)", tam=11, alin="c", despues=24)
     p("Docente: Yeison Sanabria Ascanio", alin="c", despues=14)
     p("Integrantes y roles", negrita=True, alin="c", despues=2)
     for n, r, g in INTEGRANTES:
@@ -30,8 +30,8 @@ def portada():
     p("", despues=18)
     p("Enlaces", negrita=True, alin="c", despues=2)
     p(f"Repositorio: {URL}", alin="c", tam=10, despues=0)
-    p("Release v2.0.0, build, video demo y tablero: no publicados a la fecha de esta versión (ver capítulo 8).", alin="c", tam=10, despues=18)
-    p("San José de Cúcuta, 1 de diciembre de 2026", alin="c")
+    p("Release v2.0.0 con builds: https://github.com/Rippons/Bata-Blanca-Hospital-de-Pillbox/releases/tag/v2.0.0 · Video demo y tablero: no publicados (ver capítulo 8).", alin="c", tam=10, despues=18)
+    p("San José de Cúcuta, 3 de diciembre de 2026", alin="c")
 
 
 def preliminares():
@@ -40,7 +40,8 @@ def preliminares():
     tabla("Control de cambios del documento",
           ["Versión", "Fecha", "Secciones modificadas", "Motivo del cambio", "Autor"],
           [["1.0", "2026-11-13", "Premisa, personajes, curva de tensión, guion jugable, storyboard y mapa de recursos (`docs/narrativa/`).", "Versión inicial: diseño narrativo del juego.", "Oscar Arciniegas"],
-           ["2.0", "2026-12-01", "Documento completo: capítulos 1 a 8, referencias y anexos A a G.", "Requisitos del parcial final; estado real del build en el commit 3f71c7a.", "Equipo (redacción asistida con IA, ver declaración)"]],
+           ["2.0", "2026-12-01", "Documento completo: capítulos 1 a 8, referencias y anexos A a G.", "Requisitos del parcial final; estado real del build en el commit 3f71c7a.", "Equipo (redacción asistida con IA, ver declaración)"],
+           ["2.1", "2026-12-03", "Charco, capítulos, GUT, optimización, playtesting, releases, PR y estadísticas (capítulos 0, 1, 3, 5, 6, 7 y anexos).", "Integración de los PR #4 a #7 y resultados del playtesting; estado real en el commit 02d5cad.", "Equipo (redacción asistida con IA, ver declaración)"]],
           [1.8, 2, 5.8, 4.9, 3])
     h2("Declaración de uso de inteligencia artificial")
     p("En cumplimiento de la sección 17.7 del parcial, el equipo declara que usó Claude (Anthropic) como asistente para generar código GDScript, los sprites editados, el audio sintetizado por código, los diagramas y la redacción de este documento. Los commits del repositorio aparecen a nombre de los integrantes que pidieron e integraron cada cambio. Cada integrante es responsable de comprender y defender el código y el texto que integró. Los datos de este documento (commits, pruebas, mediciones y defectos) se tomaron del repositorio y de ejecuciones reales; donde no hay evidencia se declara el vacío.")
@@ -51,7 +52,7 @@ def preliminares():
     pg = nueva.footer.paragraphs[0]; pg.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = pg.add_run("Página "); r.font.size = Pt(9); campo(pg, "PAGE", "1").font.size = Pt(9)
     hp = nueva.header.paragraphs[0]; hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    r = hp.add_run("Bata Blanca: Hospital de Pillbox · Documento v2.0 · Grupo 3"); r.font.size = Pt(8.5); r.italic = True
+    r = hp.add_run("Bata Blanca: Hospital de Pillbox · Documento v2.1 · Grupo 3"); r.font.size = Pt(8.5); r.italic = True
     pgNumType = OxmlElement("w:pgNumType"); pgNumType.set(qn("w:start"), "1"); nueva._sectPr.append(pgNumType)
     h = d.add_heading("Tabla de contenido", 1); h.paragraph_format.page_break_before = False
     campo(d.add_paragraph(), 'TOC \\o "1-3" \\h \\z \\u', "Actualice los campos para generar la tabla de contenido.")
@@ -91,7 +92,7 @@ def capitulo1():
         ["Objetivos específicos", "OE1. Implementar el ciclo diario casa–hospital con al menos 20 requisitos funcionales verificables.\nOE2. Presentar la historia dentro del juego con diálogos y al menos 10 cinemáticas.\nOE3. Verificar el build con una prueba automática de 0 fallos en cada cambio.\nOE4. Exportar builds para Windows y Linux (x86_64) desde el mismo proyecto.\nOE5. Documentar los capítulos 1 a 8 con trazabilidad completa de los requisitos."],
         ["Justificación", "El curso exige un juego completo con un proceso de ingeniería verificable. La temática hospitalaria permite contar una historia de crecimiento personal con decisiones y consecuencias."],
         ["Alcance 2.0.0 (implementado)", "Rutina en casa; viaje a pie, en bici o en auto; hospital de ocho áreas; pacientes con triaje, examen, diagnóstico e insumos; minijuegos de pulso, sutura y RCP; correr con zapatos; NPC con amistad e historias; eventos; cinemáticas; rival; cinco rangos con ceremonia y final; economía; estrés; horas extra; celular; guardado JSON; menú de pausa; opciones con volumen por buses; derrota por errores; tabla de mejores turnos; builds Linux y Windows."],
-        ["Fuera de alcance / futuro", "Tres niveles con selección (se propone la equivalencia con los rangos); segundo elemento de física; segundo movimiento especial; versión web; decisiones del Director y finales alternativos."],
+        ["Fuera de alcance / futuro", "Segundo movimiento especial; versión web; decisiones del Director y finales alternativos. (Los tres niveles se cubren con la pantalla Capítulos; el segundo elemento de física es el charco.)"],
         ["Supuestos", "Los integrantes tienen Godot 4.5 instalado; los recursos de MetroCity permiten uso en proyectos académicos; hay acceso a cinco testers externos por ronda."],
         ["Restricciones", "Godot 4.5 con GDScript; grupo de 4 integrantes; recursos con licencia libre o propios; fecha de entrega fijada por el docente."],
         ["Criterios de éxito", "Build que abre fuera del editor; prueba automática en verde; todos los RF trazados a escena, script y prueba; cada integrante defiende su parte."],
@@ -106,7 +107,7 @@ def capitulo1():
         ["Hugo Cañas", "Developer", "Sprites, minijuegos, estrés, builds", "Alta", "Daily por chat del grupo"],
         ["Elkin Pérez", "Scrum Master; documentación y pruebas", "Documento coherente, pruebas y playtesting", "Alta", "Revisión de cada capítulo y de la matriz"],
         ["Público objetivo", "Jugadores de 12 años en adelante", "Historia y humor", "Media", "Playtesting (sección 6.5)"],
-        ["Testers externos", "Participantes del playtesting", "Juego claro y estable", "Media", "Protocolo del Anexo D (sesiones pendientes)"],
+        ["Testers externos", "Mariana León, Frank Arciniegas, Jeison Jiménez y personas de Discord", "Juego claro y estable", "Media", "Playtesting informal (sección 6.5)"],
         ["Validador externo del manual técnico", "Persona ajena al grupo", "Manual reproducible", "Baja", "Seguir el manual y obtener el build (pendiente)"],
     ], [3.5, 3.3, 3.7, 2, 4])
     h2("1.3 Metodología, roles e iteraciones")
@@ -117,8 +118,9 @@ def capitulo1():
         ["I2 · Sistemas del hospital", "18 nov 2026", "Amistad, ascenso a Residente, triaje, sueldo, eventos, historias", "10", "HU-07 a HU-13", "d0f5469 … 4d08457"],
         ["I3 · Mundo, eventos y cinemáticas", "20–22 nov 2026", "Sprites de Walter, ambulancia, 14 eventos, casa, celular, vehículos, cinemáticas, rangos, estrés, rival y Gianna", "12", "HU-14 a HU-21", "a5a5203 … f91488f"],
         ["I4 · Pulido, menús, build y documento", "1 dic 2026", "Correcciones, correr, celebración, pausa, opciones, derrota, mejores turnos, guardado robusto, presets de exportación y documento 2.0", "5", "HU-22 a HU-27", "ca7e7c9, c988fc4, 02156e4, PR #1, PR #2"],
+        ["I5 · Física, capítulos, pruebas y rendimiento", "1–3 dic 2026", "Charco resbaladizo, pantalla Capítulos, 31 pruebas GUT, optimización perf, documento y releases", "6", "HU-28, HU-29", "PR #3 a #8"],
     ], [3.3, 2.3, 5, 1.5, 2.3, 2.6],
-        nota_txt="Ninguna iteración concentra más de la mitad de los 37 commits de main (máximo: 12, 32 %). Vacío declarado: no hay actas de planning, review ni retrospectiva con fecha para cada iteración ni tablero público; las iteraciones se reconstruyeron a partir de las fechas de los commits.")
+        nota_txt="Ninguna iteración concentra más de la mitad de los 43 commits de main (máximo: 12, 28 %). Vacío declarado: no hay actas de planning, review ni retrospectiva con fecha para cada iteración ni tablero público; las iteraciones se reconstruyeron a partir de las fechas de los commits.")
     figura("Cronograma con las fechas reales de cada iteración", IMG + "cronograma.png", 15)
     h2("1.4 Estructura de desglose del trabajo (EDT)")
     figura("Estructura de desglose del trabajo", IMG + "edt.png", 12, alto_max_cm=15)
@@ -148,8 +150,8 @@ def capitulo1():
         ["H2 Versión jugable del día completo", "17 nov 2026", "17 nov 2026", "Commit d0362bc y prueba automática en verde"],
         ["H3 Ascensos y final", "21 nov 2026", "21 nov 2026", "Commit d8acf49 (cinemáticas, rangos, créditos)"],
         ["H4 Builds exportados", "1 dic 2026", "1 dic 2026", "Commit c988fc4 (`export_presets.cfg`) y builds locales"],
-        ["H5 Release v1.1.0", "Por definir con el docente", "No publicada", "Tag anotado y release con builds"],
-        ["H6 Release v2.0.0 y sustentación", "Fecha del docente", "No publicada", "Tag v2.0.0, build adjunto, video"],
+        ["H5 Releases v1.0.0 a v1.2.0", "1–3 dic 2026", "Publicadas", "Tags y releases con builds de Linux y Windows"],
+        ["H6 Release v2.0.0 y sustentación", "3 dic 2026 / fecha del docente", "Release publicada; video pendiente", "Tag v2.0.0, builds adjuntos, video"],
     ], [4.5, 3, 3, 6])
     h2("1.6 Gestión de riesgos")
     riesgos = json.load(open(REPO + "/docs/diagramas/fuentes/riesgos.json"))

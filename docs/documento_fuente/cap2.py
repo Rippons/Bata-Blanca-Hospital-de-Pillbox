@@ -74,7 +74,7 @@ def capitulo2():
     ], [1.8, 2.2, 4.6, 2.4, 2.2, 3.3], tam=8,
         nota_txt="Vacío declarado: el parcial pide dos movimientos especiales; el equipo decidió implementar uno solo en esta versión.")
     h2("2.5 Niveles y progresión")
-    p("El juego no tiene tres niveles separados: la progresión se organiza por **cinco rangos** que cambian los casos, el sueldo y lo que se desbloquea. El hospital tiene ocho áreas (figura 7). **Vacío declarado:** el requisito de «tres niveles completos con selección de nivel» no está implementado (sección 3.2).")
+    p("El juego no tiene tres niveles separados: la progresión se organiza por **cinco rangos** que cambian los casos, el sueldo y lo que se desbloquea. El hospital tiene ocho áreas (figura 7). Para el requisito de «tres niveles con selección», la pantalla **Capítulos** presenta los cinco rangos como niveles: cada uno sube la dificultad (más casos y de mayor riesgo, el rival, el equipo que hay que formar y la evaluación final), se desbloquea al ascender y se puede volver a jugar desde su inicio (RF-34). En el pasillo aparece además un **charco** que cambia cómo se mueve Walter (RF-33).")
     tabla("Progresión por rangos", ["Rango", "Requisitos (reputación / estudio / turnos / amigos)", "Qué introduce", "Sueldo"], [
         ["Interno", "Inicio de partida", "Casos comunes, triaje, minijuegos", "$60"],
         ["Residente", "150 / 8 h / 6 / —", "Especialidad (Urgencias, Pediatría o Cirugía), consultorio y casos de especialidad", "$110"],

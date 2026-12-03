@@ -1,0 +1,299 @@
+== Día 1: mañana en casa
+  OK   arranca en la casa
+  OK   bañarse deja higiene en 100
+  OK   bañarse gasta 15 min
+  OK   desayuno completo
+  OK   desayunar gasta una comida de la nevera
+  OK   hay un mensaje nuevo de mamá en el celular
+  OK   vestido con bata
+  OK   al salir aparece el frente de la casa
+  OK   afuera suena la música del barrio
+  OK   hay árbol grande y portón
+== Día 1: hospital
+  OK   llega al hospital
+  OK   aparece en la recepción
+  OK   llega puntual (07:10 AM)
+  OK   racha puntual = 1
+  OK   recepción → pasillo
+  OK   la bebida energética da energía y velocidad
+  OK   máximo 3 bebidas energéticas por día
+  OK   pasillo → vestidor
+  OK   vestidor → pasillo
+  OK   pasillo → cafeteria
+  OK   cafeteria → pasillo
+  OK   pasillo → direccion
+  OK   direccion → pasillo
+  OK   Erina en recepción (no camina)
+  OK   policía Alejandro Reyes
+  OK   policía Jaiden Mendoza
+  OK   policía John McClane
+  OK   los NPC caminan (McClane se movió 84 px)
+  OK   NPC Dr. Maximiliano Brown
+  OK   NPC Dr. Máximo Stone
+  OK   NPC Dr. Enzo Escobar
+  OK   NPC Dr. Zacarías Flores
+  OK   NPC Dr. Wilder Noctis
+  OK   NPC Cristian Daniel
+  OK   NPC Diego Quiroz
+  OK   a los policías se les ve el pelo bajo la gorra
+  OK   caminar a la derecha usa las columnas 6-11 (miran a la derecha)
+  OK   caminar a la izquierda usa las columnas 18-23
+  OK   Erina vuelve a mirar al mostrador después de hablar
+  OK   23 NPC con nombre en el hospital
+  OK   consultorios está cerrado
+  OK   pasillo → urgencias (primera puerta)
+  OK   el paciente llega a la sala de espera, no directo a la camilla (1 en espera)
+  OK   Lucía le asigna triaje verde
+  OK   camina hasta su puesto en la sala de espera (a 2 px)
+  OK   Walter lo pasa a la camilla 1
+  OK   en la camilla se ve igual que en la sala de espera
+  OK   un paciente da como máximo 2 de reputación
+  OK   con amistad, Lucía vigila al paciente (no empeora)
+  OK   el paciente cuenta su historia; herramienta equivocada no revela nada
+  OK   responder «Tranquilo…» calma al paciente
+  OK   con Linterna se encuentra: Una astilla pequeña sobre el ojo derecho.
+  OK   diagnóstico errado baja estabilidad
+  OK   diagnóstico correcto
+  OK   toma el insumo Lavado de ojos
+  OK   paciente estable; con un fallo no suma reputación (rep 0)
+  OK   camilla liberada
+  OK   cubrir a Wilder: −20 min y te debe un favor
+  OK   Wilder paga el favor atendiendo a un paciente
+  OK   el Dr. Brown orienta con un paciente
+  OK   derivar libera la camilla y suma un derivado
+  OK   responder a Diego sube la amistad
+  OK   Jinu Blake está en el pasillo con su sprite propio
+  OK   Sheyla Escobedo estudia en la cafetería
+  OK   Jinu se lleva bien con Walter
+  OK   Sheyla habla como nerd
+  OK   Sheyla se enoja con Diego por las bromas
+  OK   empieza la cinemática de la broma
+  OK   la cinemática termina rápido (14.2 s) sin que Diego se trabe
+  OK   Jinu termina junto a Sheyla en la cafetería
+  OK   Jinu y Sheyla estudian juntos y Walter vuelve a moverse
+  OK   Diego vuelve al pasillo
+  OK   el capitán Rojas visita cada 3 días
+  OK   Dakota aparece en recepción algunos días
+  OK   el capitán se presenta y pregunta por sus oficiales
+  OK   acusar a McClane con el capitán le baja la amistad
+  OK   paciente desatendido se transfiere (−5)
+== Día 1: noche en casa
+  OK   vuelve al frente de su casa tras el turno
+  OK   llega por el portón
+  OK   entra a la casa
+  OK   la bata suma un turno
+  OK   cenó
+  OK   estudiar 1 hora suma horas de estudio (1.5 h)
+  OK   pijama puesta
+  OK   alarma a las 6:00
+== Día 2: sin alarma ni ducha
+  OK   amanece el día 2 a las 6:00 (06:01 AM)
+  OK   se guardó la partida al dormir
+  OK   con higiene baja se ve el olor
+  OK   llegar 8:00 cuenta como retraso
+  OK   retraso + pijama + olor bajan reputación (40 → 25)
+== Eventos: apagón, Catelli, llamadas del director y hora pico
+  OK   apagón: se oscurece el hospital
+  OK   Salgado llama a Paul Catelli
+  OK   Paul Catelli llega al pasillo
+  OK   un buen consejo mejora el trabajo de Catelli
+  OK   vuelve la luz y Catelli se va
+  OK   muchos derivados: llaman a Walter y a Noctis a la dirección
+  OK   llamado de atención: −3 reputación
+  OK   el director llama para hablar del rendimiento
+  OK   hora pico: aviso de accidente
+== ESC-02: la ambulancia
+  OK   Walter sale a la entrada y llega la ambulancia
+  OK   Cristian Daniel lleva a Andrés a urgencias
+  OK   Andrés queda en la camilla 3
+  OK   Cristian se queda junto a la camilla
+  OK   sin amistad con Lucía, el botiquín rojo tiene clave
+  OK   con la clave equivocada no se abre
+  OK   con la clave de Lucía se toma la única dosis de epinefrina
+  OK   diagnóstico: reacción alérgica grave
+  OK   Andrés se estabiliza: +4 del caso y +4 extra
+  OK   Cristian vuelve a su ronda
+  OK   si se desperdicia la epinefrina, Cristian trae otra dosis
+== Eventos nuevos
+  OK   falta un insumo en el botiquín: Hielo y observación
+  OK   el insumo agotado no se puede tomar
+  OK   Cristian va a la farmacia
+  OK   Cristian trae el insumo
+  OK   Diego devuelve el estetoscopio (y Sheyla lo regaña)
+  OK   un paciente se va por el pasillo
+  OK   McClane lo trae de vuelta a la sala de espera
+  OK   llega la inspectora al pasillo
+  OK   la inspectora da su resultado (mal)
+  OK   sale humo de la cafetería
+  OK   evacuación y llegan los bomberos
+  OK   examen sorpresa de Brown y todos vuelven a su sitio
+  OK   Dakota trae a un detenido
+  OK   Dakota lo custodia en urgencias
+  OK   al curarlo, Dakota vuelve a recepción
+  OK   Rhea Pawlak llega herida y Reyes la acompaña
+  OK   Reyes vuelve a la entrada
+  OK   ola de calor: jugo gratis de Doña Luz
+  OK   mamá trae almuerzo
+  OK   Erina comenta la visita de mamá
+  OK   llama el arrendador por la deuda
+  OK   el capitán queda atrapado en el ascensor
+  OK   llega Paul Catelli
+  OK   Catelli lo saca y el capitán da las gracias
+  OK   accidente grande: llegan tres heridos
+  OK   Doña Luz entrega el pastel
+  OK   Walter distrae a Erina
+  OK   fiesta sorpresa para Erina
+== Aspecto: Stone y policías
+  OK   Stone: piel blanca y pelo aguamarina
+  OK   los policías tienen pelo bajo la gorra
+== Más ambulancias
+  OK   2 ambulancias por semana, de lunes a viernes
+  OK   otra ambulancia trae un grave distinto (Doña Gloria)
+  OK   si el paciente se pierde, el paramédico se va
+== Cinemáticas
+  OK   parto en el ascensor: nace Walter chiquito
+  OK   fuga de Don Ernesto: se calma y vuelve
+  OK   visita del alcalde
+  OK   tormenta: se va la luz y llegan heridos
+  OK   Diego avisa y se ve la cita de Zacarías y Dakota
+  OK   Zacarías invita a Dakota en recepción y vuelve al vestidor
+  OK   graduación de Jinu
+  OK   Wilder salva a un paciente frente a Salgado
+  OK   Erina se va de vacaciones (llega Brenda)
+== Capacitación y ascenso
+  OK   sin requisitos no se puede ascender
+  OK   con 90 de reputación ya no alcanza (ahora se piden 150)
+  OK   con 150+ de reputación, 8 h y 6 turnos se cumplen los requisitos
+  OK   asciende a Residente de Pediatría
+  OK   llegan casos de Pediatría
+  OK   el botiquín tiene los insumos de la especialidad
+  OK   el consultorio se abre al ser Residente
+== Historias de Zacarías y Wilder
+  OK   Zacarías: el consejo abre su historia
+  OK   Zacarías: la historia espera al día siguiente
+  OK   Zacarías: día 2 de la historia
+  OK   Zacarías: con buenos consejos, Dakota acepta el café
+  OK   Wilder: Salgado pregunta y Walter lo encubre
+  OK   Wilder: agradece y queda debiendo un favor
+  OK   Wilder: decide trabajar en urgencias
+  OK   Wilder: pide ayuda para estudiar
+  OK   Wilder: saca 4 de 5 en el repaso de Brown
+  OK   Zacarías: pide consejo para el regalo
+  OK   Zacarías: con donas, él y Dakota son novios
+  OK   sin interés, Rhea no viene a hacer guardia
+  OK   día 3: Reyes pregunta por Rhea y pide consejo
+  OK   día 5: Rhea pregunta por Reyes y Walter la anima
+  OK   desde el día 7, Rhea viene a hacer guardia con Reyes cada pocos días
+  OK   el día 2 Rhea llega como paciente (caída en moto)
+== Carga de partida
+  OK   cargar() recupera el día guardado
+  OK   la amistad se guarda y se carga
+== Dinero, celular y fin de semana
+  OK   comprar mercado por el celular (−$90, +6 comidas)
+  OK   leer el mensaje lo marca como leído
+== Celular en pantalla, bicicleta y auto
+  OK   el celular se abre en pantalla y Walter se queda quieto
+  OK   el tiempo sigue corriendo con el celular abierto
+  OK   con el celular abierto no se interactúa con otras cosas
+  OK   comprar bicicleta y auto en la tienda del celular
+  OK   abrir un chat en la app de mensajes
+  OK   guardar el celular devuelve el control
+  OK   en el portón hay 3 formas de ir: a pie, bici y auto
+  OK   en auto: 8 min (o trancón de 25) y $10 de gasolina
+  OK   evaluación del viernes: sueldo de 5 turnos ($300)
+  OK   con 20 atendidos la nota es Excelente
+  OK   el sábado no hay turno
+  OK   la bici y el auto se ven frente a la casa
+  OK   el sábado se puede ir al mercado
+  OK   el fin de semana no cuenta como falta
+  OK   el lunes se cobra el arriendo
+== Ascenso hasta Director y final
+  OK   asciende a Especialista (con ceremonia)
+  OK   Jefe de servicio pide un equipo de amigos
+  OK   asciende a Jefe de servicio
+  OK   final: Walter es Director del Hospital de Pillbox
+== Estrés
+  OK   con estrés muy alto Walter camina más lento
+  OK   llamar a mamá baja el estrés
+  OK   solo una llamada a mamá por día
+== Rival: Dr. Bruno Vance
+  OK   Vance trabaja en urgencias y tiene su propio tema
+  OK   Vance aparece dentro de urgencias (no fuera de la pantalla)
+  OK   Salgado presenta a Vance; suena su música y luego vuelve la del hospital
+  OK   Vance se burla y Walter le apuesta quién atiende más
+  OK   Vance le roba un paciente de la sala de espera
+  OK   viernes: Walter le gana el duelo a Vance (+2, +2 por la apuesta)
+  OK   Walter corrige a Vance en privado: rivalidad con respeto
+== Correr con zapatos deportivos
+  OK   sin zapatos no se puede correr
+  OK   se compran los zapatos deportivos en la tienda del celular
+  OK   con zapatos y Shift Walter corre (72 → 115 px/s)
+  OK   correr gasta más energía (0.81 en ~2,3 min)
+  OK   al soltar Shift deja de correr
+== Charco resbaladizo (Area2D que cambia el movimiento)
+  OK   sin charco Walter se detiene al soltar la tecla (0.0 px)
+  OK   aparece un charco (Area2D) con letrero en el pasillo
+  OK   al caminar sobre el charco el Area2D lo detecta
+  OK   sobre el charco sigue deslizándose al soltar la tecla (15.7 px)
+  OK   al salir del charco vuelve la fricción normal
+  OK   el charco se seca (lo trapean) después de un rato
+== Rendimiento: culling del fondo y NPC fuera de cámara
+  OK   el fondo del hospital se divide en un trozo por sala (7 trozos)
+  OK   un NPC que pasea en otra sala no se mueve mientras no está en cámara (Doña Gloria)
+== Minijuegos clínicos
+  OK   con el tensiómetro se toma el pulso (minijuego) y se diagnostica
+  OK   infarto: RCP fuera de ritmo; Brown toma el relevo y no suma reputación
+  OK   hemorragia: sutura perfecta (+4 y +1 extra)
+  OK   si pierde la cuenta del pulso, hay que volver a tomarlo
+  OK   practicar en el maniquí del vestidor suma estudio
+== Gianna y mamá
+  OK   Doña Luz presenta a Gianna (morena, pelo castaño largo)
+  OK   Doña Luz sí conversa con Walter (con Gianna en la cafetería)
+  OK   mamá conoce a Gianna, Walter la invita… y el altavoz lo llama a urgencias
+  OK   Gianna le da su número
+  OK   el plato de Gianna baja el estrés
+== Horas extra
+  OK   Walter se queda a la guardia nocturna con pacientes raros
+  OK   a las 11 PM termina la guardia: +$35 de horas extra (Interno)
+== Fin de semana con Gianna y guitarra
+  OK   el sábado Walter sale con Gianna
+  OK   tocar guitarra en casa baja el estrés
+== Audio por buses y opciones
+  OK   existen los buses Master, Musica y SFX
+  OK   la música va al bus Musica y los efectos al bus SFX
+  OK   el control lineal se convierte a decibelios con linear_to_db (0,5 → −6 dB)
+  OK   volumen en 0 silencia el bus
+  OK   los volúmenes se guardan en user://ajustes.cfg y se cargan
+== Menú de pausa
+  OK   se puede pausar en casa
+  OK   la pausa detiene el juego y «Continuar» lo reanuda
+  OK   «Reiniciar el día» vuelve a la última partida guardada
+== Partida guardada dañada (DEF-10)
+  OK   un partida.json dañado no habilita Continuar ni se carga (sin errores en el Debugger)
+  OK   con el archivo válido vuelve a haber partida para continuar
+== Tabla de puntuaciones
+  OK   un archivo de puntuaciones dañado se ignora sin errores
+  OK   la tabla guarda solo los 10 mejores, ordenados
+  OK   un puntaje menor al décimo no entra
+  OK   puntaje: 10×8 + 5×20 − 10×1 − 3×2 = 164
+== Menú principal: opciones, créditos y mejores turnos
+  OK   el menú tiene Nueva partida, Continuar, Capítulos, Mejores turnos, Opciones, Créditos y Salir
+  OK   «Opciones» se abre desde el menú y se cierra
+  OK   «Mejores turnos» se abre desde el menú y se cierra
+  OK   «Créditos» se abre desde el menú y se cierra
+== Capítulos (los rangos como niveles)
+  OK   sin progreso solo está disponible el capítulo 1 (Interno)
+  OK   al ascender se desbloquea el capítulo del rango y no baja con uno menor
+  OK   guardar los volúmenes no borra el progreso de capítulos
+  OK   la pantalla Capítulos muestra 5 capítulos y bloquea los no alcanzados
+  OK   empezar el capítulo 3 arranca como Especialista con sus requisitos cumplidos
+  OK   desde el capítulo 3 el siguiente objetivo es Jefe de servicio
+  OK   el capítulo 4 empieza con el equipo de 4 compañeros que pide el rango
+  OK   el capítulo 1 es una partida nueva normal
+  OK   elegir «Capítulo 2» en el menú empieza como Residente (día 7)
+== Derrota: despedido por errores
+  OK   al terminar un turno su puntaje entra a la tabla (30 atendidos = 300 puntos, puesto 1)
+  OK   con reputación de 50 o más, 7 errores dan una amonestación (−10)
+  OK   con reputación menor a 50, el siguiente error despide a Walter
+  OK   la pantalla de derrota lleva al menú principal
+RESULTADO: 0 fallo(s)
