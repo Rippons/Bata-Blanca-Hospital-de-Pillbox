@@ -9,7 +9,7 @@ def capitulo3():
     h2("3.2 Requisitos funcionales")
     tabla("Requisitos funcionales", ["ID", "Descripción («El sistema debe…»)", "Prioridad", "Origen", "Criterio de aceptación verificable", "Estado"],
           [[r[0], r[1], r[2], r[3], r[4], "nuevo en 2.0.0"] for r in RF], [1.3, 5.4, 1.4, 1.7, 5, 1.7], tam=8,
-          nota_txt="Todos los RF están implementados en el build del commit 3f71c7a. No hay una versión 1.0.0 publicada, por lo que el estado de todos es «nuevo en 2.0.0».")
+          nota_txt="Todos los RF están implementados en el build del commit 0c22bb5. RF-33 y RF-34 son nuevos en la 1.2.0; los demás existen desde la 1.0.0 o la 1.1.0 (CHANGELOG).")
     p("Los requisitos del parcial que todavía **no están implementados** se declaran aparte para que no se confundan con funcionalidades del build. Se tratan como **Won't (no se tendrán en esta versión)** mientras no se implementen; si se implementan antes de la entrega, pasan a la Tabla de requisitos funcionales y a la matriz de trazabilidad.")
     tabla("Requisitos del parcial pendientes (vacíos declarados)", ["ID", "Requisito del parcial", "Fuente", "Estado en el build"],
           [list(r) for r in PENDIENTES], [1.3, 8, 2.6, 4.6], tam=8)
@@ -21,7 +21,7 @@ def capitulo3():
     tabla("Reglas de negocio", ["ID", "Regla", "Requisitos que la implementan"], [list(r) for r in RN], [1.4, 11.6, 3.5],
           nota_txt="RN-03 regula la progresión entre rangos, RN-09 la derrota y RN-10 el ingreso a la tabla de puntuaciones.")
     h2("3.5 Product backlog e historias de usuario")
-    p("El backlog tiene 27 historias con formato de Cohn (2004) y criterios Dado/Cuando/Entonces (Cucumber, s. f.). Los puntos son una **estimación retrospectiva** (sección 1.5); la columna Responsable indica quién integró la historia según el historial de commits.")
+    p("El backlog tiene 29 historias con formato de Cohn (2004) y criterios Dado/Cuando/Entonces (Cucumber, s. f.). Los puntos son una **estimación retrospectiva** (sección 1.5); la columna Responsable indica quién integró la historia según el historial de commits.")
     filas = []
     for h in HU:
         filas.append([h[0], f"Como {h[1]}, quiero {h[2]}, para {h[3]}.", f"Dado que {h[4]}, cuando {h[5]}, entonces {h[6]}.", h[7], h[8], h[9], h[10], h[11], h[12]])

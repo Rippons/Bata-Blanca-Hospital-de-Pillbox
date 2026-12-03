@@ -36,33 +36,34 @@ def capitulo7():
         "Ejecutar con F5: arranca `escenas/menu.tscn`.",
         "Ejecutar la prueba automática: abrir `pruebas/prueba.tscn` y pulsar F6, o por consola `godot --path . res://pruebas/prueba.tscn`; al final imprime «RESULTADO: 0 fallo(s)».",
         "Exportar: Project › Export…, presets «Linux» y «Windows», Export Project…; o por consola `godot --headless --path . --export-release \"Linux\" builds/linux/BataBlanca.x86_64` (igual con \"Windows\" y `builds/windows/BataBlanca.exe`).",
-        "Publicar la release: crear el tag anotado (`git tag -a v2.0.0 -m \"…\"`), subirlo (`git push origin v2.0.0`) y crear la release en GitHub adjuntando los dos .zip de los builds.",
+        "Publicar la release: en GitHub, Releases › Draft a new release, crear el tag (p. ej. v2.0.0) sobre el commit de la versión, pegar las notas de su sección del CHANGELOG y adjuntar los dos .zip de los builds.",
         "Regenerar el audio (opcional): `python3 herramientas/generar_audio.py` (requiere numpy).",
     ], numerada=True)
     p("**Validación externa (vacío declarado):** ninguna persona ajena al grupo ha seguido todavía este manual; se registrará su nombre, fecha y resultado en un anexo cuando ocurra.")
     h2("7.3 Notas de versión")
-    p("`CHANGELOG.md` sigue Keep a Changelog. **Vacío declarado:** a la fecha no hay versiones publicadas (ni v1.1.0, ni v1.2.0, ni v2.0.0); todo el contenido está en la sección «[Sin publicar]». Resumen: se agregó la rutina diaria, el hospital de ocho áreas, la atención de pacientes con minijuegos, correr con zapatos, NPC con historias, el rival, eventos y cinemáticas, cinco rangos con ceremonia y final, economía, estrés, horas extra, celular, guardado, menú de pausa, opciones con volumen por buses, derrota, mejores turnos y presets de exportación; se corrigieron DEF-01 a DEF-10 y DEF-12. **Limitaciones conocidas:** sin tres niveles separados; build de Windows sin probar; rendimiento sin medir en un equipo con GPU.")
+    p("`CHANGELOG.md` sigue Keep a Changelog con versionado semántico. Versiones publicadas como tag y release con los builds de Linux y Windows: **v1.0.0** (c988fc4, juego base con correr y presets de exportación), **v1.1.0** (3f71c7a, menús, pausa, opciones, derrota, mejores turnos y guardado robusto), **v1.2.0** (5a4940e, charco y Capítulos) y **v2.0.0** (entrega final: GUT, optimización y documento). Resumen: se agregó la rutina diaria, el hospital de ocho áreas, la atención de pacientes con minijuegos, correr con zapatos, NPC con historias, el rival, eventos y cinemáticas, cinco rangos con ceremonia y final, economía, estrés, horas extra, celular, guardado, menú de pausa, opciones con volumen por buses, derrota, mejores turnos, presets de exportación, charco, Capítulos, pruebas GUT y optimización; se corrigieron DEF-01 a DEF-10, DEF-12 y DEF-13. **Limitaciones conocidas:** los niveles son los capítulos por rango; build de Windows sin probar; rendimiento sin medir en un equipo con GPU.")
     h2("7.4 Métricas de proceso")
-    tabla("Contribuciones por integrante (main en el commit 3f71c7a, 1 dic 2026)", ["Integrante", "Usuario Git", "Commits", "Líneas +/−", "PR creados", "PR revisados", "Historias terminadas"], [
-        ["Oscar Andrés Arciniegas Bustos", "Rippons", "23", "+10528 / −870", "2", "0", "14"],
-        ["Wilson Alejandro Saavedra Arenales", "GaussParadox", "7", "+2708 / −131", "0", "0", "3"],
-        ["Hugo Orielso Cañas Lozano", "HugoOrielso", "7", "+4292 / −149", "0", "0", "10"],
-        ["Elkin Sebastian Perez Marquez", "—", "0", "0", "0", "0", "0"],
+    tabla("Contribuciones por integrante (main al 3 dic 2026, con el commit de este documento)", ["Integrante", "Usuario Git", "Commits", "Líneas +/−", "PR creados", "PR revisados", "Historias terminadas"], [
+        ["Oscar Andrés Arciniegas Bustos", "Rippons", "26", "+32760 / −878", "2", "0", "14"],
+        ["Wilson Alejandro Saavedra Arenales", "GaussParadox", "8 (+1 como coautor)", "+2886 / −159", "2", "0", "4"],
+        ["Hugo Orielso Cañas Lozano", "HugoOrielso", "7 (+2 como coautor)", "+4292 / −149", "2", "0", "11"],
+        ["Elkin Sebastian Perez Marquez", "Elkper7", "2", "+2673 / −80", "2", "0", "0"],
     ], [5, 2.4, 1.6, 2.6, 1.6, 1.7, 1.6],
-        nota_txt="Fuente: `git shortlog -sn --no-merges` y `git log --shortstat`. Diferencias de participación: Oscar integró la base del juego en las dos primeras iteraciones; Elkin no tiene commits porque su rol fue la documentación y las pruebas fuera del repositorio. Según la sección 17.6 del parcial, un integrante sin commits ni revisiones en main recibe 0,0 en build y sustentación; el plan es que Elkin integre por pull request la documentación y las pruebas de esta versión.")
+        nota_txt="Fuente: `git shortlog -sn --no-merges`, `git log --shortstat` y los trailers Co-authored-by. Los PR #4 a #6 se integraron con «squash», que dejó como autor a Rippons y a Wilson o Hugo como coautores; por eso las líneas de Rippons incluyen las de GUT (≈ 25 000, código de terceros) y las de esos PR. «PR creados» cuenta al autor de los commits del PR. Diferencias de participación: Oscar integró la base del juego en las dos primeras iteraciones; Elkin integró la documentación del proyecto (PR #3 y #8: documento, ADR, diagramas, evidencias, CHANGELOG y resultados del playtesting); las líneas de esos commits no cuentan el PDF ni el DOCX, que son binarios.")
     figura("Commits por integrante", IMG + "contribuciones.png", 13)
-    p("**Velocidad y burndown (vacío declarado):** no se pueden calcular porque los puntos no se estimaron antes de cada iteración (sección 1.5). Los puntos retrospectivos suman 158 en 27 historias.")
+    p("**Velocidad y burndown (vacío declarado):** no se pueden calcular porque los puntos no se estimaron antes de cada iteración (sección 1.5). Los puntos retrospectivos suman 164 en 29 historias.")
     h2("7.5 Retrospectiva y lecciones aprendidas")
     p("**Qué funcionó:** la prueba automática detectó regresiones (DEF-05, DEF-06) en minutos; construir las salas por código permitió agregar contenido rápido; el audio propio evitó problemas de licencia. **Qué no funcionó:** se priorizó el contenido sobre el proceso (sin pull requests, tags ni tablero); el trabajo quedó concentrado en un integrante; varios requisitos del parcial pensados para juegos de plataformas no se planearon desde el inicio. **Qué se haría distinto:** proteger main desde el primer día, estimar en el tablero antes de construir, planear los requisitos del parcial como historias desde la primera iteración y repartir las historias por integrante.")
     tabla("Lecciones aprendidas", ["ID", "Lección", "Evidencia", "Acción futura"], [
-        ["LA-01", "Una prueba automática de recorrido ahorra mucho tiempo de verificación", "249 verificaciones; DEF-05, DEF-06 y DEF-12 detectados", "Mantenerla y sumar GUT para la lógica"],
-        ["LA-02", "El proceso se tiene que ver en el repositorio, no solo en el juego", "0 PR y 0 tags (sección 5.3)", "Rama protegida y PR desde el inicio"],
+        ["LA-01", "Una prueba automática de recorrido ahorra mucho tiempo de verificación", "266 verificaciones; DEF-05, DEF-06 y DEF-12 detectados", "Mantenerla junto con las 31 pruebas GUT"],
+        ["LA-02", "El proceso se tiene que ver en el repositorio, no solo en el juego", "0 PR y 0 tags hasta el 1 dic; 8 PR y 4 releases después (sección 5.3)", "Rama protegida y PR revisados desde el inicio"],
+        ["LA-07", "El playtesting cambia el juego aunque sea informal", "PT-01 a PT-03 produjeron las bebidas, más historias y DEF-13", "Aplicar el protocolo completo con SUS desde la primera ronda"],
         ["LA-03", "El crecimiento sin límites de un archivo lo vuelve difícil de defender", "`hospital.gd` con 2821 líneas (DT-01)", "Dividir por responsabilidad"],
         ["LA-04", "Estimar después de construir no sirve para planear", "Puntos retrospectivos (sección 1.5)", "Planning poker antes de cada iteración"],
         ["LA-05", "Medir en el equipo real importa", "26 FPS en contenedor sin GPU (CP-40)", "Definir un equipo de referencia con GPU"],
         ["LA-06", "Declarar el uso de IA y repartir el estudio del código evita sorpresas en la sustentación", "Declaración de uso de IA", "Cada integrante estudia los scripts de su RACI"],
     ], [1.3, 5.6, 4.6, 5])
-    p("**Trabajo futuro:** RP-01 y RP-06 a RP-10 (tres niveles o su equivalencia aprobada, segundo elemento de física, segundo movimiento especial, optimización, playtesting y releases), decisiones del Director y finales alternativos.")
+    p("**Trabajo futuro:** segundo movimiento especial (RP-07), una ronda de playtesting con el protocolo completo y SUS (RP-09), medir en un equipo con GPU, decisiones del Director y finales alternativos.")
 
 
 def capitulo8():
@@ -71,28 +72,28 @@ def capitulo8():
     p("Se responden los hallazgos del grupo 3 en el Anexo A del enunciado y los errores repetidos en el curso. Estados válidos: resuelto (con evidencia), parcialmente resuelto y no resuelto (con causa y plan).")
     tabla("Respuesta a la retroalimentación", ["ID", "Hallazgo de la revisión anterior", "Acción tomada y evidencia", "Estado"], [
         ["H-01", "El documento afirmaba ADR en docs/adr/ que no existían", "Ocho ADR en `docs/adr/ADR-001.md` a `ADR-008.md` (sección 4.6); se publican con el commit de esta versión del documento", "Parcialmente resuelto (falta publicarlos)"],
-        ["H-02", "Se afirmaba main protegida y PR revisados, pero había cero PR", "Desde el 1 dic todo entra por PR (#1, #2 y el de este documento); la sección 5.3 declara que aún no hay revisiones. Plan: proteger main con una aprobación y que cada integrante revise 3 PR", "Parcialmente resuelto"],
-        ["H-03", "Los tags citados como evidencia no existían", "No se citan tags; sección 5.3 declara que no hay. Plan: publicar v1.1.0 con los builds", "No resuelto"],
+        ["H-02", "Se afirmaba main protegida y PR revisados, pero había cero PR", "Desde el 1 dic todo entra por PR: 8 PR integrados (#1 a #8). Las aprobaciones de otro integrante no quedaron registradas en GitHub antes de integrar (sección 5.3)", "Parcialmente resuelto"],
+        ["H-03", "Los tags citados como evidencia no existían", "Tags y releases v1.0.0, v1.1.0, v1.2.0 y v2.0.0 con builds (sección 7.3)", "Resuelto"],
         ["H-04", "Las fuentes de los diagramas no estaban en el repositorio", "Fuentes en `docs/diagramas/fuentes/` (.dot, .mmd, .py) e imágenes en `docs/diagramas/img/`", "Parcialmente resuelto (falta publicarlas)"],
-        ["H-05", "Un solo autor de commits y casi ningún mensaje con Conventional Commits", "3 de 4 integrantes con commits; 30 de 35 mensajes con Conventional Commits (sección 7.4)", "Parcialmente resuelto (Elkin sin commits)"],
-        ["H-06", "Faltaban menú, pausa, créditos, obstáculos con comportamiento, derrota y segundo elemento de física", "Menú principal con opciones y créditos, menú de pausa, pantalla de derrota (RN-09), pacientes con comportamiento propio (figura de estados del paciente). Falta el segundo elemento de física (RP-06)", "Parcialmente resuelto"],
-        ["H-07", "No hubo playtesting", "Protocolo y plantillas en el Anexo D; sesiones pendientes (RP-09)", "No resuelto (plan: dos rondas de 5+1 testers)"],
-        ["H-08", "Rendimiento medido una vez y con promedios incoherentes", "Dos escenarios con tres corridas y análisis de coherencia (sección 6.4); falta optimizar y medir con GPU", "Parcialmente resuelto"],
+        ["H-05", "Un solo autor de commits y casi ningún mensaje con Conventional Commits", "4 de 4 integrantes con commits; 38 de 43 mensajes con Conventional Commits (sección 7.4)", "Resuelto"],
+        ["H-06", "Faltaban menú, pausa, créditos, obstáculos con comportamiento, derrota y segundo elemento de física", "Menú principal con opciones y créditos, menú de pausa, pantalla de derrota (RN-09), pacientes con comportamiento propio (figura de estados del paciente). Segundo elemento de física: el charco (PR #4)", "Resuelto"],
+        ["H-07", "No hubo playtesting", "Ronda informal con 3 testers externos y más de 5 opiniones por Discord; 3 cambios en el juego (sección 6.5). Sin SUS ni segunda ronda", "Parcialmente resuelto"],
+        ["H-08", "Rendimiento medido una vez y con promedios incoherentes", "Tres escenarios con tres corridas, optimización en el PR #7 y medición antes y después (sección 6.4); falta medir con GPU", "Parcialmente resuelto"],
         ["H-09", "No se presentaron velocidad ni burndown", "Declarado como vacío: no hubo estimación previa (sección 7.4)", "No resuelto"],
         ["H-10", "Sin roles Scrum, tablero con marcadores sin diligenciar y fechas de sprint erróneas", "Roles asignados (sección 1.3); iteraciones con fechas reales del historial. Falta el tablero público", "Parcialmente resuelto"],
         ["H-11", "Faltaban wireframes, una licencia sin confirmar y la atribución en créditos", "Wireframes de todas las pantallas existentes; licencias confirmadas en la tabla de recursos; MetroCity acreditado en los créditos finales", "Resuelto para las pantallas existentes"],
         ["H-12", "Matriz con RNF faltante, filas desplazadas y notas contradictorias", "La matriz se genera de la misma fuente que las tablas de requisitos, en el mismo orden, con resumen de cobertura (sección 6.7)", "Resuelto"],
         ["H-13", "PDF con marcadores sin diligenciar, campos rotos y anexos faltantes", "Tabla de contenido y listas generadas por el procesador; anexos A a F; sin marcadores", "Resuelto"],
         ["H-14", "Video en una carpeta que pedía iniciar sesión", "Todavía no hay video demo", "No resuelto (plan: video no listado en YouTube)"],
-        ["H-15", "Errores del curso: playtesting externo, enlaces privados y PR sin revisión", "Repositorio público (abre sin sesión); playtesting y PR pendientes (H-02, H-07)", "Parcialmente resuelto"],
+        ["H-15", "Errores del curso: playtesting externo, enlaces privados y PR sin revisión", "Repositorio público (abre sin sesión); playtesting informal hecho; revisiones de PR sin registrar (H-02, H-07)", "Parcialmente resuelto"],
     ], [1.2, 4.4, 7.3, 3.6], tam=7.5)
     h2("8.2 Registro de verificación de afirmaciones")
     p("Cada afirmación la verifica un integrante distinto del autor, abriendo la evidencia sin sesión iniciada. Las evidencias de `docs/` quedan disponibles cuando se publique el commit de esta versión del documento.")
     tabla("Registro de verificación de afirmaciones", ["ID", "Afirmación del documento (sección)", "Evidencia (enlace o ruta)", "Verificó", "Fecha", "Resultado"], [
         ["V-01", "El repositorio es público (portada)", URL, "", "", ""],
         ["V-02", "El build se exporta con los presets Linux y Windows (5.4, 7.2)", f"{URL}/blob/main/export_presets.cfg", "", "", ""],
-        ["V-03", "Commit evaluado 3f71c7a (6.2)", f"{URL}/commit/3f71c7a", "", "", ""],
-        ["V-04", "Prueba automática con 249 verificaciones y 0 fallos (6.2)", "`docs/pruebas/reporte_prueba_automatica_2026-12-01.txt`", "", "", ""],
+        ["V-03", "Commit evaluado 0c22bb5 (6.2)", f"{URL}/commit/0c22bb5", "", "", ""],
+        ["V-04", "Prueba automática con 266 verificaciones y 0 fallos (6.2)", "`docs/pruebas/reporte_prueba_automatica_2026-12-03.txt`", "", "", ""],
         ["V-05", "Mediciones de rendimiento en dos escenarios (6.4)", "`docs/rendimiento/mediciones_2026-12-01.txt`", "", "", ""],
         ["V-06", "Ocho ADR (4.6)", "`docs/adr/`", "", "", ""],
         ["V-07", "Fuentes de los diagramas (4.1–4.4)", "`docs/diagramas/fuentes/`", "", "", ""],
@@ -101,7 +102,12 @@ def capitulo8():
         ["V-10", "Defectos corregidos (6.6)", f"{URL}/commits/main", "", "", ""],
         ["V-11", "Commits por integrante (7.4)", "`git shortlog -sn --no-merges`", "", "", ""],
         ["V-12", "CHANGELOG en formato Keep a Changelog (7.3)", "`CHANGELOG.md`", "", "", ""],
-        ["V-13", "Pull requests del 1 dic 2026 (5.3)", f"{URL}/pulls?q=is%3Apr", "", "", ""],
+        ["V-13", "Pull requests #1 a #8 (5.3)", f"{URL}/pulls?q=is%3Apr", "", "", ""],
+        ["V-14", "Releases v1.0.0 a v2.0.0 con builds (7.3)", f"{URL}/releases", "", "", ""],
+        ["V-15", "Pruebas GUT 31 de 31 (6.2)", "`docs/pruebas/gut_unitarias_2026-12-01.txt`", "", "", ""],
+        ["V-16", "Resultados del playtesting (6.5)", "`docs/playtesting/resultados.md`", "", "", ""],
+        ["V-17", "Optimización antes y después (6.4)", "`docs/rendimiento/optimizacion_2026-12-01.md`", "", "", ""],
+        ["V-18", "Captura de la protección de main (5.3)", "`docs/evidencias/capturas/proteccion_main.png`", "", "", ""],
     ], [1.1, 4.6, 5.6, 2, 1.4, 1.8], tam=7.5,
         nota_txt="Las columnas Verificó, Fecha y Resultado las diligencia a mano el integrante que abre cada evidencia antes de la entrega.")
 
@@ -155,21 +161,21 @@ def anexos():
     h1("Anexos")
     h2("Anexo A. Lista de chequeo de entrega")
     items = [
-        ("Enlaces abren sin sesión y los verificó otro integrante", "Parcial: el repositorio abre; release, build, video y tablero no existen"),
+        ("Enlaces abren sin sesión y los verificó otro integrante", "Parcial: repositorio y releases abren; video y tablero no existen"),
         ("Clon nuevo abre en Godot 4.5 y corre con F5 sin errores; .godot/ no está en el repositorio", "Cumple (.godot/ excluido)"),
-        ("Tags v1.0.0, v1.1.0, v1.2.0 y v2.0.0 publicados; release v2.0.0 con build", "No cumple"),
-        ("Build sin Godot con tres niveles y elementos de las Tablas 3 y 4", "Parcial: el build de Linux abre con menú, pausa, opciones, derrota y puntuaciones; no hay tres niveles"),
+        ("Tags v1.0.0, v1.1.0, v1.2.0 y v2.0.0 publicados; release v2.0.0 con build", "Cumple"),
+        ("Build sin Godot con tres niveles y elementos de las Tablas 3 y 4", "Cumple con la equivalencia: el build abre con menú, Capítulos (rangos como niveles), pausa, opciones, derrota, puntuaciones y charco"),
         ("Guarda progreso, volúmenes y puntuaciones; inicia sin errores si se borra o daña el archivo", "Cumple (CP-43, CP-45, CP-46)"),
         ("La historia se ve al iniciar una partida nueva y el video la muestra", "Parcial: se ve en cada partida nueva; no hay video"),
         ("PDF con portada, control de cambios, contenido, listas, ocho capítulos y referencias APA 7, sin marcadores", "Cumple"),
-        ("Mínimos de la Tabla 5 para grupo de 4", "No cumple (ver RP-01 a RP-10)"),
+        ("Mínimos de la Tabla 5 para grupo de 4", "Parcial: faltan el segundo movimiento especial (RP-07) y el playtesting con protocolo completo (RP-09)"),
         ("Estimaciones con fecha anterior a los commits", "No cumple (estimación retrospectiva)"),
-        ("Cada integrante con commits, 3 PR propios y 3 revisiones", "No cumple (2 PR de Rippons; Elkin sin commits)"),
-        ("Commits y títulos de PR con Conventional Commits; main protegida con captura", "Parcial: 32 de 37 commits; títulos de PR con Conventional Commits; protección de main en curso"),
-        ("ADR y fuentes de diagramas en docs/", "Cumple localmente; falta publicar"),
-        ("Pruebas unitarias por línea de comandos y reporte v2.0.0 en docs/", "Parcial: prueba automática propia y reporte; sin GUT"),
-        ("Rendimiento: dos escenarios, tres mediciones antes y después de optimizar, V-Sync declarada", "Parcial: falta el «después»"),
-        ("Playtesting con cinco testers externos por ronda", "No cumple"),
+        ("Cada integrante con commits, 3 PR propios y 3 revisiones", "Parcial: los cuatro integrantes tienen commits y 2 PR cada uno; revisiones sin registrar"),
+        ("Commits y títulos de PR con Conventional Commits; main protegida con captura", "Parcial: 38 de 43 commits; los 8 títulos de PR cumplen; protección de main con captura (V-18)"),
+        ("ADR y fuentes de diagramas en docs/", "Cumple (PR #3)"),
+        ("Pruebas unitarias por línea de comandos y reporte v2.0.0 en docs/", "Cumple: 31 pruebas GUT y prueba automática con reportes en docs/pruebas/"),
+        ("Rendimiento: dos escenarios, tres mediciones antes y después de optimizar, V-Sync declarada", "Cumple (sección 6.4); falta un equipo con GPU"),
+        ("Playtesting con cinco testers externos por ronda", "Parcial: una ronda informal con 3 testers externos y más de 5 opiniones por Discord"),
         ("Matriz de trazabilidad con todos los requisitos en orden", "Cumple"),
         ("Licencias confirmadas en la tabla, el README y los créditos", "Cumple (tabla y créditos); README remite a `arte/CREDITOS.md`"),
         ("Manual técnico seguido por una persona ajena", "No cumple"),

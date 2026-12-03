@@ -5,6 +5,7 @@ config_version=5
 [application]
 
 config/name="Bata Blanca: Hospital de Pillbox"
+config/version="2.0.0"
 config/description="El Dr. Walter Vega asciende en el Hospital de Pillbox."
 run/main_scene="res://escenas/menu.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")

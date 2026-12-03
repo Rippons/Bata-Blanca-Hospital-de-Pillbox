@@ -33,6 +33,8 @@ RF = [
  ("RF-29", "El sistema debe ofrecer un menú de pausa (Esc o P) con Continuar, Reiniciar el día, Opciones y Volver al menú principal.", "Must", "GDD 2.6", "Al pausar se detienen el árbol y el reloj; Continuar reanuda; Reiniciar el día carga la última partida guardada.", "menus.gd · Menus.Pausa; sala.gd · pausar(), puede_pausar()", ["CP-44"], "HU-24"),
  ("RF-30", "El sistema debe permitir ajustar el volumen General, Música y Efectos y recordarlo entre sesiones.", "Must", "GDD 2.7", "Cada control mueve su bus con linear_to_db; 0 silencia; el valor se guarda en user://ajustes.cfg.", "menus.gd · Menus.Opciones, poner_volumen(), guardar_ajustes(), cargar_ajustes(); default_bus_layout.tres", ["CP-45"], "HU-25"),
  ("RF-31", "El sistema debe despedir a Walter (derrota) si comete 7 errores en un día con reputación menor a 50, con pantalla de derrota.", "Must", "RN-09", "Con reputación ≥ 50 hay una amonestación (−10); con < 50 aparece «DESPEDIDO» con Reintentar el día y Volver al menú.", "hospital.gd · _registrar_error(), _despedir(); menus.gd · Menus.Derrota", ["CP-48", "CP-49"], "HU-26"),
+ ("RF-33", "El sistema debe incluir un charco en el pasillo que reduzca la fricción de Walter mientras lo pisa.", "Should", "RP-06", "Sin charco Walter se detiene al soltar la tecla; sobre el charco se desliza; el charco se seca a las 2 h 30 min.", "charco.gd · Charco (Area2D); walter.gd · _physics_process(); hospital.gd · poner_charco()", ["CP-50"], "HU-28"),
+ ("RF-34", "El sistema debe mostrar una pantalla de capítulos con los cinco rangos como niveles, desbloqueados al ascender y rejugables desde su inicio.", "Should", "RP-01", "Sin progreso solo está el capítulo 1; al ascender se desbloquea el del rango; elegir un capítulo empieza como ese rango con sus requisitos cumplidos.", "menus.gd · Menus.Capitulos, capitulo_maximo(), desbloquear_capitulo(); juego.gd · empezar_capitulo()", ["CP-51"], "HU-29"),
  ("RF-32", "El sistema debe guardar una tabla local con los 10 mejores turnos y mostrarla desde el menú.", "Should", "RN-10", "Al terminar un turno su puntaje entra si supera al décimo; la tabla queda ordenada; un archivo dañado se ignora.", "menus.gd · puntaje_turno(), registrar_puntaje(), Menus.Puntuaciones; hospital.gd · _registrar_puntaje()", ["CP-46", "CP-47"], "HU-27"),
 ]
 
@@ -40,22 +42,22 @@ RNF = [
  ("RNF-01", "Eficiencia de desempeño", "El juego debe mantener al menos 60 FPS de promedio y nunca menos de 30 en urgencias en hora pico en el equipo de referencia con GPU, con V-Sync desactivada.", "FPS promedio y mínimo (monitor FPS)", "≥ 60 / ≥ 30", "Debugger › Monitors, 3 corridas de 10 s", "No verificado: en el contenedor sin GPU (llvmpipe) se midieron 25,8 FPS de promedio y 23 de mínimo", ["CP-40"]),
  ("RNF-02", "Eficiencia de desempeño (memoria)", "La memoria estática no debe superar 128 MB durante un turno.", "Memoria estática", "≤ 128 MB", "Monitor Memory › Static", "Cumple: 44,2–45,1 MB", ["CP-40"]),
  ("RNF-03", "Eficiencia de desempeño (transición)", "El cambio de escena casa → hospital debe completarse en 3,5 s o menos, fundido incluido.", "Tiempo de transición", "≤ 3,5 s", "Time.get_ticks_msec() alrededor de Juego.ir_a()", "Cumple: 3,00–3,04 s", ["CP-41"]),
- ("RNF-04", "Capacidad de interacción (usabilidad)", "Al menos el 80 % de los testers debe completar el primer turno sin ayuda y la media SUS debe ser ≥ 68.", "Tasa de éxito y SUS", "≥ 80 % / ≥ 68", "Playtesting (Anexo D)", "No medido: no se han hecho sesiones", []),
+ ("RNF-04", "Capacidad de interacción (usabilidad)", "Al menos el 80 % de los testers debe completar el primer turno sin ayuda y la media SUS debe ser ≥ 68.", "Tasa de éxito y SUS", "≥ 80 % / ≥ 68", "Playtesting (Anexo D)", "No medido: el playtesting fue informal (3 testers externos y opiniones por Discord), sin tasa de éxito ni SUS", []),
  ("RNF-05", "Capacidad de interacción (aprendizaje)", "Los controles deben estar visibles en el menú principal y todas las acciones deben poder hacerse con teclado.", "Controles visibles y accesibles", "100 % de acciones con teclado", "Inspección del menú y de la prueba automática", "Cumple: franja de controles en el menú; ninguna acción exige ratón", ["CP-39"]),
  ("RNF-06", "Flexibilidad (portabilidad)", "El build debe exportarse para Windows y Linux x86_64 desde el mismo proyecto y ejecutarse sin Godot.", "Builds exportados que abren", "2 de 2", "Export Project y ejecución en cada sistema", "Parcial: Linux abre hasta el menú; Windows exportado pero sin probar", ["CP-42"]),
- ("RNF-07", "Mantenibilidad", "Todos los scripts deben tener class_name o comentario de documentación ## y la prueba automática debe terminar con 0 fallos.", "Fallos de la prueba automática", "0", "pruebas/prueba.tscn", "Cumple: 249 verificaciones, 0 fallos (1 dic 2026)", ["CP-01…CP-39", "CP-43…CP-49"]),
+ ("RNF-07", "Mantenibilidad", "Todos los scripts deben tener class_name o comentario de documentación ## y la prueba automática debe terminar con 0 fallos.", "Fallos de la prueba automática", "0", "pruebas/prueba.tscn", "Cumple: 266 verificaciones y 31 pruebas GUT, 0 fallos (3 dic 2026)", ["CP-01…CP-39", "CP-43…CP-53"]),
  ("RNF-08", "Fiabilidad (guardado)", "Si user://partida.json no existe o está dañado, el juego debe iniciar con valores por defecto y sin errores en el Debugger.", "Errores en el Debugger al iniciar", "0", "Archivo ausente y archivo dañado", "Cumple: ausente o dañado no habilitan Continuar ni dejan errores (DEF-10 cerrado en 89625cd)", ["CP-43"]),
  ("RNF-09", "Fiabilidad (estabilidad)", "Una sesión automática de 10 días de juego no debe producir errores de script.", "SCRIPT ERROR en la salida", "0", "Prueba automática completa", "Cumple: 0 errores de script en la corrida del 1 dic 2026", ["CP-01…CP-39"]),
  ("RNF-10", "Compatibilidad", "El proyecto debe abrir con Godot 4.5.stable usando el renderizador GL Compatibility.", "Versión del motor y renderizador", "4.5.stable, gl_compatibility", "project.godot", "Cumple: config/features 4.5, GL Compatibility", ["CP-42"]),
 ]
 
 PENDIENTES = [
- ("RP-01", "Tres niveles completos con selección o continuación, dificultad creciente y un elemento nuevo por nivel.", "Tabla 3 y 4 del parcial", "No implementado como niveles: la progresión es por cinco rangos (equivalencia propuesta al docente, sección 2.5)"),
- ("RP-06", "Segundo elemento de física (RigidBody2D, Area2D que altere el movimiento o joints).", "Tabla 3", "No implementado: Area2D solo detecta zonas"),
+ ("RP-01", "Tres niveles completos con selección o continuación, dificultad creciente y un elemento nuevo por nivel.", "Tabla 3 y 4 del parcial", "Equivalencia implementada: pantalla Capítulos con los cinco rangos como niveles que se desbloquean y se pueden rejugar (PR #5, RF-34)"),
+ ("RP-06", "Segundo elemento de física (RigidBody2D, Area2D que altere el movimiento o joints).", "Tabla 3", "Cumple: charco del pasillo, un Area2D que cambia la fricción de Walter (PR #4, RF-33)"),
  ("RP-07", "Segundo movimiento especial.", "Tabla 3", "Decisión del equipo: uno solo (correr)"),
- ("RP-08", "Optimización integrada por pull request perf con mediciones antes y después.", "Tabla 4", "Mediciones hechas; optimización pendiente"),
- ("RP-09", "Dos rondas de playtesting con cinco testers externos.", "Tabla 4", "Protocolo listo; sesiones pendientes"),
- ("RP-10", "Releases v1.1.0, v1.2.0 y v2.0.0 con builds adjuntos.", "Tabla 4", "Builds listos; releases sin publicar"),
+ ("RP-08", "Optimización integrada por pull request perf con mediciones antes y después.", "Tabla 4", "Cumple: PR #7 de tipo perf con mediciones antes y después (sección 6.4); falta medir en un equipo con GPU"),
+ ("RP-09", "Dos rondas de playtesting con cinco testers externos.", "Tabla 4", "Parcial: una ronda informal con 3 testers externos y más de 5 opiniones por Discord (sección 6.5); sin SUS"),
+ ("RP-10", "Releases v1.1.0, v1.2.0 y v2.0.0 con builds adjuntos.", "Tabla 4", "Cumple: tags y releases v1.0.0, v1.1.0, v1.2.0 y v2.0.0 con builds de Linux y Windows (sección 7.3)"),
 ]
 
 RN = [
@@ -99,6 +101,8 @@ HU = [
  ("HU-25", "jugador", "ajustar el volumen de la música y los efectos", "jugar a mi gusto", "abro Opciones", "muevo un control", "cambia ese volumen y se recuerda la próxima vez", 3, "Must", "I4", "Hugo Cañas", "RF-30", "CP-45"),
  ("HU-26", "jugador", "poder perder si trabajo mal", "que mis decisiones importen", "llevo 7 errores hoy y mi reputación es menor a 50", "me equivoco", "Salgado me despide y puedo reintentar el día", 5, "Must", "I4", "Hugo Cañas", "RF-31", "CP-48, CP-49"),
  ("HU-27", "jugador", "ver mis mejores turnos", "superarme", "termino un turno", "abro Mejores turnos", "veo los 10 mejores puntajes ordenados", 3, "Should", "I4", "Hugo Cañas", "RF-32", "CP-46, CP-47"),
+ ("HU-28", "jugador", "encontrar obstáculos que cambien cómo me muevo", "que recorrer el hospital tenga sorpresas", "hay un charco en el pasillo", "camino sobre él y suelto la tecla", "Walter se desliza unos píxeles antes de detenerse", 3, "Should", "I5", "Hugo Cañas", "RF-33", "CP-50"),
+ ("HU-29", "jugador", "volver a jugar un rango que ya alcancé", "practicar sus retos sin empezar de cero", "ya ascendí a Especialista", "abro Capítulos y elijo el capítulo 3", "empiezo como Especialista con sus requisitos cumplidos", 3, "Should", "I5", "Wilson Saavedra", "RF-34", "CP-51"),
 ]
 
 # Casos de prueba funcionales: id, nombre, RF, HU, precondición, pasos, esperado, verificación de la prueba automática
@@ -152,6 +156,10 @@ CP = [
  ("CP-47", "Pantallas del menú principal", "RF-27, RF-32", "HU-15, HU-27", "Menú principal", "Abrir Opciones, Mejores turnos y Créditos", "Cada pantalla se abre y se cierra", "el menú tiene Nueva partida… / «Opciones»… / «Mejores turnos»… / «Créditos» se abre desde el menú y se cierra"),
  ("CP-48", "Amonestación", "RF-31", "HU-26", "Reputación 80", "Cometer 7 errores", "−10 de reputación y no despide", "con reputación de 50 o más, 7 errores dan una amonestación (−10)"),
  ("CP-49", "Despido y pantalla de derrota", "RF-31", "HU-26", "Reputación 30, 7 errores", "Cometer un error más; elegir Volver al menú", "«DESPEDIDO» y regreso al menú sin pausa", "con reputación menor a 50, el siguiente error despide… / la pantalla de derrota lleva al menú principal"),
+ ("CP-50", "Charco resbaladizo", "RF-33", "HU-28", "Walter en el pasillo", "Caminar sin charco y sobre el charco y soltar la tecla", "Sin charco se detiene; sobre el charco se desliza; se seca", "sin charco Walter se detiene… / sobre el charco sigue deslizándose… / el charco se seca…"),
+ ("CP-51", "Pantalla Capítulos", "RF-34", "HU-29", "Progreso hasta Especialista", "Abrir Capítulos y elegir el capítulo 2", "3 capítulos habilitados y 2 bloqueados; empieza como Residente", "la pantalla Capítulos muestra 5 capítulos… / elegir «Capítulo 2» en el menú empieza como Residente…"),
+ ("CP-52", "Pruebas unitarias GUT", "RNF-07", "—", "Proyecto en main", "Correr GUT por línea de comandos", "31 de 31 pruebas pasan", "docs/pruebas/gut_unitarias_2026-12-01.txt"),
+ ("CP-53", "Culling del fondo y NPC fuera de cámara", "RNF-01", "—", "Hospital en marcha", "Contar trozos del fondo; observar un NPC de otra sala", "Un trozo por sala; el NPC fuera de cámara no se mueve", "el fondo del hospital se divide en un trozo por sala… / un NPC que pasea en otra sala no se mueve…"),
 ]
 
-RESULTADOS_CP = {"CP-39": "Pasa", "CP-40": "Falla", "CP-41": "Pasa", "CP-42": "Pasa (Linux) / sin probar (Windows)", "CP-43": "Pasa"}
+RESULTADOS_CP = {"CP-52": "Pasa", "CP-39": "Pasa", "CP-40": "Falla", "CP-41": "Pasa", "CP-42": "Pasa (Linux) / sin probar (Windows)", "CP-43": "Pasa"}
