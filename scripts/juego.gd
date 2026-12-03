@@ -728,7 +728,28 @@ func _leer_guardado() -> Dictionary:
 	return json.data
 
 
+## Empieza una partida nueva desde el inicio de un capítulo (rango). El capítulo 1 es una partida normal;
+## los demás arrancan con los requisitos del rango ya cumplidos y el equipo necesario.
+func empezar_capitulo(r: String) -> void:
+	nueva_partida()
+	var i := RANGOS.find(r)
+	if i <= 0:
+		return
+	var q: Dictionary = REQUISITOS[r]
+	rango = r
+	especialidad = ESPECIALIDADES[0]
+	reputacion = int(q["reputacion"])
+	horas_estudio = float(q["estudio"])
+	dias_trabajados = int(q["turnos"])
+	dia = dias_trabajados + 1
+	dinero += 150 * i
+	for n in EQUIPO.slice(0, int(q["equipo"])):
+		amistad[n] = 5
+	flags["capitulo_inicial"] = r
+
+
 func guardar() -> void:
+	Menus.desbloquear_capitulo(rango)
 	var datos := {
 		"dia": dia, "minutos": minutos, "higiene": higiene, "energia": energia,
 		"hambre": hambre, "estres": estres, "ropa": ropa, "turnos_bata": turnos_bata,

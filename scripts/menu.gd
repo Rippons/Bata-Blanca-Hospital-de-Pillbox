@@ -60,6 +60,7 @@ func _ready() -> void:
 	var continuar := _boton("Continuar", _continuar)
 	continuar.disabled = not Juego.hay_partida_guardada()
 	v.add_child(continuar)
+	v.add_child(_boton("Capítulos", _capitulos))
 	v.add_child(_boton("Mejores turnos", func(): await _abrir(Menus.Puntuaciones.new())))
 	v.add_child(_boton("Opciones", func(): await _abrir(Menus.Opciones.new())))
 	v.add_child(_boton("Créditos", func(): await _abrir(Menus.Creditos.new())))
@@ -81,13 +82,14 @@ func _ready() -> void:
 
 
 ## Abre una pantalla del menú (opciones, créditos o puntuaciones) y devuelve el foco al cerrarla.
-func _abrir(pantalla: CanvasLayer) -> void:
+func _abrir(pantalla: CanvasLayer) -> String:
 	add_child(pantalla)
-	await pantalla.cerrada
+	var r: String = await pantalla.cerrada
 	for b in _botones.get_children():
 		if b is Button and not b.disabled:
 			b.grab_focus()
 			break
+	return r
 
 
 func _process(delta: float) -> void:
@@ -162,6 +164,15 @@ func _nueva() -> void:
 	Juego.sonido("seleccion")
 	Juego.nueva_partida()
 	Juego.ir_a("res://escenas/casa.tscn", "Día 1 · Lunes")
+
+
+func _capitulos() -> void:
+	var r: String = await _abrir(Menus.Capitulos.new())
+	if r == "":
+		return
+	Juego.sonido("seleccion")
+	Juego.empezar_capitulo(r)
+	Juego.ir_a("res://escenas/casa.tscn", "%s · Día %d" % [Menus.CAPITULOS[r][0], Juego.dia])
 
 
 func _continuar() -> void:
