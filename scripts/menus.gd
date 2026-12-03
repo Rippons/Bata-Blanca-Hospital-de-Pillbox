@@ -42,6 +42,7 @@ static func poner_volumen(bus: String, lineal: float) -> void:
 
 static func guardar_ajustes() -> void:
 	var cfg := ConfigFile.new()
+	cfg.load(RUTA_AJUSTES)          # conserva las demás secciones (p. ej. capítulos)
 	for b in BUSES:
 		cfg.set_value("audio", b, volumen(b))
 	cfg.save(RUTA_AJUSTES)
@@ -56,6 +57,37 @@ static func cargar_ajustes() -> void:
 		var v = cfg.get_value("audio", b, 1.0)
 		if v is float or v is int:
 			poner_volumen(b, float(v))
+
+
+# --- Capítulos (los rangos funcionan como niveles) -------------------------------------
+## Cada rango es un capítulo con su propia dificultad: más casos, más requisitos y más responsabilidad.
+const CAPITULOS := {
+	"Interno": ["Capítulo 1 · Interno", "Primer mes: casos verdes y amarillos, aprender la rutina."],
+	"Residente": ["Capítulo 2 · Residente", "Consultorio propio, especialidad y casos de mayor riesgo."],
+	"Especialista": ["Capítulo 3 · Especialista", "Más pacientes por turno y el rival Vance compitiendo."],
+	"Jefe de servicio": ["Capítulo 4 · Jefe de servicio", "Liderar al equipo: hacen falta 4 compañeros con amistad 5+."],
+	"Director": ["Capítulo 5 · Director", "La evaluación final del Dr. Salgado y el final del juego."],
+}
+
+
+## Índice del capítulo más alto que se ha alcanzado (0 = Interno). Se guarda en user://ajustes.cfg.
+static func capitulo_maximo() -> int:
+	var cfg := ConfigFile.new()
+	if cfg.load(RUTA_AJUSTES) != OK:
+		return 0
+	var v = cfg.get_value("progreso", "capitulo", 0)
+	return clampi(int(v), 0, Juego.RANGOS.size() - 1) if (v is int or v is float) else 0
+
+
+## Desbloquea el capítulo del rango dado (si es más alto que el guardado).
+static func desbloquear_capitulo(rango: String) -> void:
+	var i: int = Juego.RANGOS.find(rango)
+	if i <= capitulo_maximo():
+		return
+	var cfg := ConfigFile.new()
+	cfg.load(RUTA_AJUSTES)
+	cfg.set_value("progreso", "capitulo", i)
+	cfg.save(RUTA_AJUSTES)
 
 
 # --- Tabla de puntuaciones ------------------------------------------------------------
@@ -403,6 +435,33 @@ class Puntuaciones extends Pantalla:
 
 	func _celda(t: String, col: Color) -> Label:
 		return Menus._celda_tabla(t, col)
+
+
+## Selección de capítulo: los rangos alcanzados se pueden volver a jugar desde su inicio.
+class Capitulos extends Pantalla:
+	func _init() -> void:
+		super(45, 300.0)
+		name = "Capitulos"
+
+	func construir() -> void:
+		lista.add_child(Menus.etiqueta("Capítulos", 14, Color("ffd166")))
+		var maximo := Menus.capitulo_maximo()
+		for i in Juego.RANGOS.size():
+			var r: String = Juego.RANGOS[i]
+			var datos: Array = Menus.CAPITULOS[r]
+			var b := Menus.boton(datos[0] if i <= maximo else "%s  (bloqueado)" % datos[0], cerrar.bind(r))
+			b.name = "Cap_%d" % i
+			b.disabled = i > maximo
+			b.tooltip_text = datos[1]
+			lista.add_child(b)
+			lista.add_child(Menus.etiqueta(datos[1] if i <= maximo else "Asciende a %s para desbloquearlo." % r, 7, Color(1, 1, 1, 0.65 if i <= maximo else 0.4)))
+		lista.add_child(Menus.boton("Volver", func(): cerrar("")))
+
+	func auto_elegir(r: String) -> void:
+		cerrar(r if r in Juego.RANGOS and Juego.RANGOS.find(r) <= Menus.capitulo_maximo() else "")
+
+	func al_cancelar() -> void:
+		cerrar("")
 
 
 ## Celda de la tabla: sin ajuste de línea para que no se parta letra por letra.

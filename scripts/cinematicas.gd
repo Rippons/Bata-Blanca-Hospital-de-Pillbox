@@ -607,6 +607,7 @@ func final_director() -> void:
 	])
 	await _ir("direccion", Vector2(240, 166), Vector2.DOWN)
 	Juego.rango = "Director"
+	Menus.desbloquear_capitulo("Director")
 	Juego.flags["final_visto"] = true
 	Juego.sonido("aplausos", 1.0, 0.0)
 	await _decir("Dr. Salgado", ["Bienvenido a su oficina, Director Walter Pinkman."])
