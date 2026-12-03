@@ -1,0 +1,52 @@
+---  GUT  ---
+[INFO]:  using [/root/.local/share/godot/app_userdata/Bata Blanca- Hospital de Pillbox] for temporary output.
+Godot version:  4.5.0
+GUT version:  9.5.0
+res://test/unit/test_casos.gd
+* test_todos_los_casos_tienen_los_campos_que_usa_el_hospital
+* test_la_herramienta_de_cada_caso_existe
+* test_casos_leves_no_incluyen_graves
+* test_la_especialidad_agrega_casos_e_insumos
+* test_caso_nocturno_es_una_copia_marcada
+5/5 passed.
+res://test/unit/test_juego.gd
+* test_partida_nueva_empieza_el_dia_uno_como_interno
+* test_siguiente_rango_de_interno_es_residente
+* test_director_no_tiene_siguiente_rango
+* test_reputacion_no_baja_de_cero
+* test_amistad_sube_maximo_dos_por_dia
+* test_requisitos_de_jefe_incluyen_al_equipo
+* test_no_asciende_al_empezar
+* test_asciende_con_los_requisitos_cumplidos
+* test_poca_energia_vuelve_lento_a_walter
+* test_estres_alto_vuelve_lento_a_walter
+* test_sin_zapatos_no_puede_correr
+* test_sueldo_sube_con_el_rango
+* test_guardar_y_cargar_conserva_el_progreso
+* test_partida_danada_no_habilita_continuar
+* test_sin_archivo_no_hay_partida
+15/15 passed.
+res://test/unit/test_menus.gd
+* test_puntaje_suma_atendidos_reputacion_y_nocturnos
+* test_puntaje_resta_transferidos_y_errores
+* test_puntaje_nunca_es_negativo
+* test_reputacion_perdida_no_resta_puntos
+* test_tabla_vacia_sin_archivo
+* test_registrar_puntaje_ordena_y_devuelve_puesto
+* test_tabla_guarda_maximo_diez
+* test_tabla_danada_se_ignora
+* test_volumen_se_guarda_en_el_bus
+* test_volumen_cero_silencia_el_bus
+* test_ajustes_se_guardan_y_se_cargan
+11/11 passed.
+==============================================
+= Run Summary
+==============================================
+Totals
+------
+Scripts               3
+Tests                31
+Passing Tests        31
+Asserts             198
+Time              0.403s
+---- All tests passed! ----
