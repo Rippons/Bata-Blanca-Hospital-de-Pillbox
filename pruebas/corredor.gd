@@ -172,7 +172,8 @@ func _ready() -> void:
 	ok(hosp.sala_actual == "pasillo", "consultorios está cerrado")
 	await hosp.interactuar("puerta_urgencias")
 	ok(hosp.sala_actual == "urgencias", "pasillo → urgencias (primera puerta)")
-	Juego.minutos = hosp.agenda[0]["hora"] + 1.0
+	if hosp.espera.is_empty():   # si una charla opcional (p. ej. cubrir a Wilder) ya gastó tiempo, el paciente pudo llegar
+		Juego.minutos = hosp.agenda[0]["hora"] + 1.0
 	await esperar(0.3)
 	ok(hosp.espera.size() == 1 and hosp.pacientes[0] == null, "el paciente llega a la sala de espera, no directo a la camilla (%d en espera)" % hosp.espera.size())
 	var e0: Dictionary = hosp.espera[0]
@@ -982,6 +983,41 @@ func _ready() -> void:
 	ok(gasto_corriendo > 0.2 * 2.3, "correr gasta más energía (%.2f en ~2,3 min)" % gasto_corriendo)
 	await esperar(0.2)
 	ok(not Juego.corriendo, "al soltar Shift deja de correr")
+
+	print("== Charco resbaladizo (Area2D que cambia el movimiento)")
+	var o_p: Vector2 = h4.SALAS["pasillo"]["origen"]
+	h4.walter.position = o_p + Vector2(300, 150)
+	await esperar(0.2)
+	# referencia sin charco: al soltar la tecla Walter se detiene en seco
+	Input.action_press("derecha")
+	await esperar(0.5)
+	Input.action_release("derecha")
+	await esperar(0.05)
+	var x_suelta: float = h4.walter.position.x
+	await esperar(0.5)
+	var desliz_seco: float = h4.walter.position.x - x_suelta
+	ok(desliz_seco < 1.0, "sin charco Walter se detiene al soltar la tecla (%.1f px)" % desliz_seco)
+	var ch = h4.poner_charco(Vector2(560, 150))
+	h4.walter.position = o_p + Vector2(500, 150)
+	await esperar(0.2)
+	ok(is_instance_valid(ch) and ch is Area2D and not h4.walter.en_charco(), "aparece un charco (Area2D) con letrero en el pasillo")
+	Input.action_press("derecha")
+	await esperar(0.7)
+	ok(h4.walter.en_charco(), "al caminar sobre el charco el Area2D lo detecta")
+	Input.action_release("derecha")
+	await esperar(0.05)
+	x_suelta = h4.walter.position.x
+	var v_suelta: float = h4.walter.velocity.length()
+	await esperar(0.3)
+	var desliz: float = h4.walter.position.x - x_suelta
+	ok(v_suelta > 20.0 and desliz > 8.0, "sobre el charco sigue deslizándose al soltar la tecla (%.1f px)" % desliz)
+	await captura("v2_charco")
+	h4.walter.position = o_p + Vector2(300, 150)
+	await esperar(0.2)
+	ok(not h4.walter.en_charco(), "al salir del charco vuelve la fricción normal")
+	ch.hasta_minuto = Juego.minutos
+	await esperar(0.2)
+	ok(not is_instance_valid(ch), "el charco se seca (lo trapean) después de un rato")
 
 	print("== Minijuegos clínicos")
 	h4.walter.position = h4.SALAS["urgencias"]["origen"] + Vector2(214, 150)

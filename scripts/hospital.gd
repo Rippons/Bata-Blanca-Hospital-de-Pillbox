@@ -166,6 +166,8 @@ var derivados := 0
 var evento_pico := -1.0
 var apagon := false
 var apagon_hora := -1.0
+var charco_hora := -1.0   # minuto en que alguien riega agua en el pasillo
+var charco: Charco
 var catelli_estado := ""         # "" | llamado | llego | arreglando
 var catelli_llega := 0.0
 var catelli_listo := 0.0
@@ -1588,6 +1590,9 @@ func _planear_eventos() -> void:
 	var prob_apagon := maxf(0.06, 0.30 - 0.06 * calidad)
 	if Juego.dia >= 2 and randf() < prob_apagon:
 		apagon_hora = randi_range(9 * 60, 16 * 60)
+	# Un charco en el pasillo (segundo elemento de física): 6 de cada 10 días
+	if randf() < 0.6:
+		charco_hora = randi_range(8 * 60 + 30, 15 * 60)
 	# El director llama cada 2 o 3 días para hablar del rendimiento
 	var ultima := int(Juego.flags.get("director_ultima_llamada", 0))
 	if Juego.dia >= 2 and Juego.dia - ultima >= randi_range(2, 3):
@@ -1616,6 +1621,11 @@ func _eventos() -> void:
 		evento_pico = -1.0
 		Juego.sonido("altavoz", 0.9, -6.0)
 		hud.mostrar("Altavoz: «¡Atención! Accidente en la avenida: llegan varios heridos a urgencias»." , 4.5)
+	if charco_hora > 0.0 and m >= charco_hora:
+		charco_hora = -1.0
+		poner_charco(Vector2(randf_range(160, 860), randf_range(130, 180)))
+		if sala_actual == "pasillo":
+			hud.mostrar("Paola: «¡Ay, se me regó el agua del trapero! Cuidado, doctor, que resbala».", 4.0)
 	if apagon_hora > 0.0 and m >= apagon_hora and not apagon:
 		apagon_hora = -1.0
 		_iniciar_apagon()
@@ -1633,6 +1643,21 @@ func _eventos() -> void:
 		llamado = ""
 		Juego.sumar_reputacion(-2)
 		hud.mostrar("Dr. Salgado (por el altavoz): «Pinkman, lo esperé y no vino». (−2 reputación)", 4.0)
+
+
+## Pone un charco en el pasillo (posición relativa a la sala) con su letrero.
+## Se seca solo a los Charco.MINUTOS_SECADO minutos de juego.
+func poner_charco(pos: Vector2) -> Charco:
+	if is_instance_valid(charco):
+		charco.secar()
+	charco = Charco.new()
+	charco.position = SALAS["pasillo"]["origen"] + pos
+	charco.hasta_minuto = Juego.minutos + Charco.MINUTOS_SECADO
+	var letrero := Charco.Letrero.new()
+	letrero.position = Vector2(Charco.RADIO.x + 8, 2)
+	charco.add_child(letrero)
+	fondo.add_child(charco)   # sobre el piso y debajo de las personas (mundo)
+	return charco
 
 
 func _iniciar_apagon() -> void:

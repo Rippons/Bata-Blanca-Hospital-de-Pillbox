@@ -144,6 +144,9 @@ El Dr. **Walter Pinkman** empieza como interno en el Hospital de Pillbox. Cada d
 - **Bebidas energéticas:** máximo **3 por día** en la máquina de la cafetería (+15 % de energía y más velocidad por 1 minuto).
 - **Celebración de ascenso:** después de cada ceremonia sale una pantalla de **¡ASCENDISTE!** con el nuevo rango, el nuevo sueldo, lo que se desbloquea, confeti y fanfarria (también al llegar a Director, antes de los créditos).
 
+## Charco en el pasillo (física)
+`scripts/charco.gd`: 6 de cada 10 días alguien riega agua en el pasillo y aparece un charco con su letrero amarillo. Es un `Area2D` que detecta a Walter: mientras lo pisa, su velocidad ya no cambia de golpe sino con poca fricción (`Charco.FRICCION`), así que acelera despacio y se desliza al soltar las teclas. Lo trapean a las 2 h 30 min de juego.
+
 ## Builds exportados (Linux y Windows)
 El proyecto trae `export_presets.cfg` con dos presets (Linux x86_64 y Windows x86_64, con el `.pck` incrustado). Se necesitan las plantillas de exportación de Godot **4.5.stable** (*Editor › Manage Export Templates…*). Desde el editor: *Project › Export… › Export Project…*. Por línea de comandos:
 
@@ -184,7 +187,7 @@ scripts/   juego.gd (autoload «Juego»: reloj, necesidades, dinero, amistad, gu
            minijuegos.gd (pulso, sutura y RCP) · rival.gd (el Dr. Bruno Vance)
            menus.gd (pausa, opciones, créditos, mejores turnos, derrota, ajustes de audio)
            sala.gd (base de casa y hospital) · casa.gd · hospital.gd
-           walter.gd · npc.gd (NPC que caminan y hablan) · personaje.gd (sprites MetroCity por capas) · hud.gd · interactuable.gd · fondo.gd · menu.gd
+           walter.gd · charco.gd (charco resbaladizo) · npc.gd (NPC que caminan y hablan) · personaje.gd (sprites MetroCity por capas) · hud.gd · interactuable.gd · fondo.gd · menu.gd
 pruebas/   prueba.tscn + corredor.gd (juega un día y medio automáticamente)
 arte/      assets MetroCity (JIK-A-4) · créditos en arte/CREDITOS.md
 audio/     música y efectos (WAV) generados por herramientas/generar_audio.py
